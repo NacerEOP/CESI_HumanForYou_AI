@@ -2,3 +2,11 @@
 __pycache__/
 *.pyc
 .env
+
+# SAM: private weights, local environments and test caches stay local.
+sam_ml/artifacts/*
+!sam_ml/artifacts/.gitkeep
+.pytest_cache/
+sam_ml/.venv*/
+*.joblib
+*.pkl

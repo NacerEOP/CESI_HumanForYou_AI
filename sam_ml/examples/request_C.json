@@ -1,0 +1,27 @@
+{
+  "model": "C",
+  "features": {
+    "business_travel": "Travel_Rarely",
+    "department": "Research & Development",
+    "distance_from_home": 10,
+    "education": 3,
+    "education_field": "Life Sciences",
+    "job_level": 2,
+    "job_role": "Research Scientist",
+    "monthly_income": 50000,
+    "num_companies_worked": 2,
+    "percent_salary_hike": 12,
+    "stock_option_level": 0,
+    "total_working_years": 8,
+    "training_times_last_year": 3,
+    "years_at_company": 5,
+    "years_since_last_promotion": 2,
+    "years_with_current_manager": 3,
+    "job_involvement": 3,
+    "performance_rating": 3,
+    "environment_satisfaction": 3,
+    "job_satisfaction": 3,
+    "work_life_balance": 3,
+    "AverageDailyHours": 8.2
+  }
+}

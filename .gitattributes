@@ -1,0 +1,3 @@
+# Keep the pinned model contract byte-identical on Windows and Linux.
+sam_ml/** text eol=lf
+README.md text eol=lf
