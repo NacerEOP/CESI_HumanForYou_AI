@@ -115,7 +115,8 @@ def test_positive_class_column_and_inclusive_exact_threshold(payload, monkeypatc
     predictor = Predictor()
     monkeypatch.setattr(predictor, '_load', lambda name: FakeModel())
     monkeypatch.setattr('runtime.predictor.sha256',
-                        lambda path: predictor.spec['models']['A']['sha256'])
+                        lambda path: predictor.spec['models']['A'][
+                            'source_manifest_sha256' if str(path).endswith('.json') else 'sha256'])
     monkeypatch.setattr('runtime.predictor.contract', lambda root: predictor.spec)
     result = predictor.predict(payload)
     assert result['probability_attrition'] == result['threshold']
@@ -206,6 +207,14 @@ def test_http_real_prediction_without_request_logging(payload, capsys):
         assert result['model'] == 'A'
         assert 0 <= result['probability_attrition'] <= 1
         assert result['prediction'] == int(result['probability_attrition'] >= result['threshold'])
+        from chatbot.bridge import dispatch_tool_call
+        from examples.client import predict as http_predict
+        tool_result = dispatch_tool_call(
+            'predict_attrition_a', payload['features'],
+            caller=lambda **kwargs: http_predict(
+                **kwargs, base_url=f'http://127.0.0.1:{server.server_port}'),
+        )
+        assert tool_result == result
     finally:
         server.shutdown()
         server.server_close()

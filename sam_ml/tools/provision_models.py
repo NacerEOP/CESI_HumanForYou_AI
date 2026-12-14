@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT_SHA256 = '1817f75e33a4d2e363abe41ccf71d1e527ada03a027de8102b257858911a1a1d'
+CONTRACT_SHA256 = '3b4529fb2d0f5fb85f8d39f2b9e13d8779fd917130a0681432e03ef4da0fb2d3'
 
 
 def digest(path):
@@ -28,12 +28,13 @@ def main():
         if digest(artifact) != model['sha256'] or digest(manifest) != model['source_manifest_sha256']:
             raise SystemExit('Hash mismatch: ' + name)
         sources.append((artifact, ROOT / model['artifact'], model['sha256']))
+        sources.append((manifest, ROOT / model['manifest'], model['source_manifest_sha256']))
     for source, destination, expected in sources:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
         if digest(destination) != expected:
             raise SystemExit('Copy integrity failure')
-    print('A and C copied and verified locally. No data or training accessed.')
+    print('A, C and their manifests copied and verified. No data or training accessed.')
 
 
 if __name__ == '__main__':

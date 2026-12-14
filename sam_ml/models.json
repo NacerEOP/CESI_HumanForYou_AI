@@ -71,7 +71,8 @@
         "min_samples_leaf": 12,
         "subsample": 0.8,
         "random_state": 42
-      }
+      },
+      "manifest": "artifacts/professional_reference_manifest.json"
     },
     "C": {
       "features": [
@@ -137,7 +138,8 @@
         "min_samples_leaf": 12,
         "subsample": 0.8,
         "random_state": 42
-      }
+      },
+      "manifest": "artifacts/candidate_manifest.json"
     }
   }
 }

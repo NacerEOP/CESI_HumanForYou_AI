@@ -1,0 +1,499 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "predict_attrition_a",
+      "description": "Academic attrition simulation using frozen model A; not an HR decision.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "business_travel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "department": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "distance_from_home": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "education": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              null
+            ],
+            "minimum": 0
+          },
+          "education_field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "job_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              null
+            ],
+            "minimum": 0
+          },
+          "job_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "monthly_income": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "num_companies_worked": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "percent_salary_hike": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stock_option_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              null
+            ],
+            "minimum": 0
+          },
+          "total_working_years": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "training_times_last_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_at_company": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_since_last_promotion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_with_current_manager": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "job_involvement": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "performance_rating": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "environment_satisfaction": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "job_satisfaction": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "work_life_balance": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "business_travel",
+          "department",
+          "distance_from_home",
+          "education",
+          "education_field",
+          "job_level",
+          "job_role",
+          "monthly_income",
+          "num_companies_worked",
+          "percent_salary_hike",
+          "stock_option_level",
+          "total_working_years",
+          "training_times_last_year",
+          "years_at_company",
+          "years_since_last_promotion",
+          "years_with_current_manager",
+          "job_involvement",
+          "performance_rating",
+          "environment_satisfaction",
+          "job_satisfaction",
+          "work_life_balance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "predict_attrition_c",
+      "description": "Academic attrition simulation using frozen model C; not an HR decision.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "business_travel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "department": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "distance_from_home": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "education": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              null
+            ],
+            "minimum": 0
+          },
+          "education_field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "job_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              null
+            ],
+            "minimum": 0
+          },
+          "job_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "monthly_income": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "num_companies_worked": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "percent_salary_hike": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stock_option_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              null
+            ],
+            "minimum": 0
+          },
+          "total_working_years": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "training_times_last_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_at_company": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_since_last_promotion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "years_with_current_manager": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "job_involvement": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "performance_rating": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "environment_satisfaction": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "job_satisfaction": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "work_life_balance": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              null
+            ],
+            "minimum": 0
+          },
+          "AverageDailyHours": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 24,
+            "description": "Observed mean valid presence in decimal hours; never invented."
+          }
+        },
+        "required": [
+          "business_travel",
+          "department",
+          "distance_from_home",
+          "education",
+          "education_field",
+          "job_level",
+          "job_role",
+          "monthly_income",
+          "num_companies_worked",
+          "percent_salary_hike",
+          "stock_option_level",
+          "total_working_years",
+          "training_times_last_year",
+          "years_at_company",
+          "years_since_last_promotion",
+          "years_with_current_manager",
+          "job_involvement",
+          "performance_rating",
+          "environment_satisfaction",
+          "job_satisfaction",
+          "work_life_balance",
+          "AverageDailyHours"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

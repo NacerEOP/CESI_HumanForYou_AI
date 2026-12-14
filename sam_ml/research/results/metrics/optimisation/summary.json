@@ -1,0 +1,27 @@
+{
+  "configurations": 24,
+  "fits": 522,
+  "fits_by_scope": {
+    "external_refit": 40,
+    "final_development_fit": 2,
+    "final_selection": 120,
+    "outer_1": 72,
+    "outer_2": 72,
+    "outer_3": 72,
+    "outer_4": 72,
+    "outer_5": 72
+  },
+  "total_fit_seconds": 276.62655249994714,
+  "wall_seconds": 442.51314239995554,
+  "warnings_count": 0,
+  "candidate_config_id": "opt_v1_C_gradient_boosting_regular_None",
+  "candidate_threshold": 0.17777829345748677,
+  "reference_config_id": "opt_v1_A_gradient_boosting_regular_None",
+  "reference_threshold": 0.23557583879360103,
+  "historical_files_unchanged": true,
+  "protected_files": 31,
+  "external_oof_procedures": 11,
+  "test_evaluated": false,
+  "calibration_fitted": false,
+  "seed": 42
+}

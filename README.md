@@ -1,8 +1,10 @@
 # CESI HumanForYou AI
 
 La contribution ML de Sam se trouve dans **[sam_ml/](sam_ml/README.md)**, sur la branche **SAM**.
-Elle fournit une API locale de prédiction, les contrats des deux modèles figés A et C,
-des exemples fictifs et des tests pour connecter le modèle au backend du chatbot.
+Elle fournit le code, **les deux modèles entraînés A et C avec leurs manifestes**,
+une API locale de prédiction, un connecteur LLM, une démonstration et les tests.
+La partie [recherche](sam_ml/research/README.md) rassemble le code actuel de toutes
+les étapes, les notebooks sans sorties individuelles et les résultats agrégés utiles.
 
 **L'intégration avec un LLM local est possible.** Le backend appelle le service ML pour
 les prédictions et le LLM pour la conversation. Le README de `sam_ml` explique le
@@ -13,7 +15,6 @@ proviennent du travail déjà présent dans ce dépôt et sont conservés. Le se
 utilise son propre environnement : les modèles sauvegardés nécessitent
 **scikit-learn 1.9.1**, contrairement au fichier de dépendances racine.
 
-Les poids privés, les données individuelles du travail de Sam, le jeu de test réservé,
-les archives d'audit et les environnements virtuels ne font pas partie de cet ajout.
-Les poids doivent être transmis séparément à une personne autorisée pour rendre la
-prédiction disponible. Aucun test final n'a été ouvert pour cette intégration.
+Les modèles sont directement utilisables après installation des dépendances de
+`sam_ml`. Le dossier de Sam n'ajoute ni données individuelles, ni jeu de test réservé,
+ni archive d'audit, ni environnement virtuel. Aucun test final n'a été ouvert.

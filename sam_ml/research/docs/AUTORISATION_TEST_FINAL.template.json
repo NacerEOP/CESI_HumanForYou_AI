@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "audit_validated": false,
+  "scope": "evaluate_frozen_final_test_once",
+  "authorized_by": "A_COMPLETER",
+  "user_instruction": "A_COMPLETER",
+  "audit_reference": "A_COMPLETER",
+  "approved_at": "A_COMPLETER",
+  "evaluation_id": "",
+  "protocol_sha256": "06e44e178d387bb8b0a7e10a0a5d6a3ae1df89358cec72b26c5881d38c1188b5",
+  "lock_sha256": "10de2f2f1292b7ebe6ad16970ea74ddba2703e4789e46d73b30e9b6607dfea20",
+  "executor_sha256": "d491e9d08039c85644bb9c22f08a41f511e7d558cffd6289616653678c6ee418",
+  "note": "Template desactive. Aucun accord utilisateur de test final donne a ce stade. Une autorisation distincte devra etre privee."
+}

@@ -24,6 +24,7 @@ contrat. Un champ inconnu doit rester `null` lorsqu'il est admis.
 
 - `runtime/` : validation, contrôle des poids et API HTTP sans réentraînement.
 - `models.json` : caractéristiques ordonnées, types, paramètres, seuils et hashes.
+- `artifacts/` : **poids entraînés A et C et leurs manifestes d'origine**, vérifiés.
 - `development_protocol.py` : transformations personnalisées nécessaires à la
   désérialisation des pipelines historiques, extraites du code original de Sam.
 - `tools/provision_models.py` : copie locale des poids après vérification des
@@ -31,11 +32,16 @@ contrat. Un champ inconnu doit rester `null` lorsqu'il est admis.
 - `examples/` : deux profils entièrement fictifs et un client Python.
 - `tests/` : contrat, erreurs HTTP, intégrité et inférence fictive.
 - `docs/` : choix scientifiques et bilan des vérifications de cette livraison.
+- `chatbot/` : schémas d'outils et adaptateur pour le backend du LLM local.
+- `notebooks/00_Demo_Integration.ipynb` : démonstration sur profils fictifs.
+- `research/` : 58 modules de recherche, 11 notebooks sans sorties, tests,
+  protocoles, graphiques et tableaux agrégés sélectionnés.
 
-Les campagnes de recherche anciennes, résultats individuels, notebooks répétés,
-supports pédagogiques tiers et données sources ne sont pas recopiés. Le dossier de
-recherche d'origine reste conservé localement. Les données héritées du dépôt de
-l'équipe ne sont pas utilisées par ce service.
+Les anciens poids intermédiaires, résultats individuels, notebooks répétés et
+supports pédagogiques tiers ne sont pas recopiés. Le code de l'expérience avancée
+est conservé pour comprendre le dernier essai ; ses modèles non adoptés ne remplacent
+pas les poids livrés. Le dossier de recherche original reste intact localement.
+Les données héritées du dépôt de l'équipe ne sont pas utilisées par ce service.
 
 ## Installation sous Windows
 
@@ -51,10 +57,16 @@ Utiliser **Python 3.12.10** et les versions exactes de `requirements.txt`.
 Le service refuse un environnement différent. Ne pas charger les Joblib avec
 scikit-learn 1.10 depuis l'environnement racine du dépôt.
 
-Les poids ne sont pas publiés dans Git : ils proviennent d'un projet RH dont les
-conditions de redistribution des données ne sont pas établies. Demander à Sam les
-deux poids de confiance et leurs manifestes par un canal privé autorisé. Si le
-dossier de recherche d'origine est disponible sur le même PC :
+**Les poids et les manifestes sont inclus dans cette branche**, conformément à la
+demande de Sam. Il n'y a aucun entraînement à lancer ni transfert supplémentaire
+à demander pour utiliser l'API. Vérifier les fichiers avant lancement :
+
+```powershell
+.\.venv\Scripts\python.exe tools/verify_distribution.py
+```
+
+Pour restaurer ultérieurement ces quatre fichiers depuis un projet original local
+de confiance, le script de copie reste disponible (étape facultative) :
 
 ```powershell
 .\.venv\Scripts\python.exe tools/provision_models.py --source-root "CHEMIN_VERS_HumanForYou"
@@ -63,9 +75,11 @@ dossier de recherche d'origine est disponible sur le même PC :
 Le dossier fourni doit contenir `models/optimisation_private/` et les noms indiqués
 dans `models.json`. Le script vérifie les quatre empreintes avant copie. On peut
 aussi déposer les poids déjà vérifiés dans `artifacts/A.joblib` et `artifacts/C.joblib`.
-L'API contrôle systématiquement leur SHA-256 avant désérialisation.
+L'API contrôle systématiquement les SHA-256 des poids **et des manifestes** avant désérialisation.
 Un Joblib arbitraire est du code exécutable : ne jamais accepter un poids téléversé
-par un utilisateur. Les fichiers `artifacts/` sont ignorés par Git.
+par un utilisateur. Seuls ces quatre artefacts vérifiés sont autorisés dans Git ;
+les autres poids restent ignorés. Leur inclusion ne vaut pas licence sur les données
+CESI, qui ne sont pas ajoutées à cette contribution.
 
 ```powershell
 .\.venv\Scripts\python.exe -m runtime.server
@@ -79,7 +93,8 @@ curl.exe http://127.0.0.1:8081/schema
 curl.exe -H "Content-Type: application/json" --data-binary "@examples/request_A.json" http://127.0.0.1:8081/predict
 ```
 
-`GET /health` indique séparément si A et C sont disponibles. Sans poids, le service
+`GET /health` indique séparément si A et C sont disponibles. Le clone complet doit
+indiquer `true` pour les deux. Si un poids est retiré, le service
 démarre, signale `false` et `/predict` répond 503 : aucune probabilité factice.
 Un contrat ou un environnement non conforme empêche le démarrage.
 
@@ -109,6 +124,17 @@ Les entrées, identifiants et observations individuelles ne sont pas retournés.
 Le service n'enregistre ni requête ni prédiction. Le backend doit appliquer les
 mêmes règles et éviter d'envoyer des informations nominatives au LLM.
 
+Pour ouvrir la démonstration dans Jupyter, les dépendances sont facultatives :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+.\.venv\Scripts\python.exe -m ipykernel install --user --name humanforyou-sam --display-name "HumanForYou SAM"
+.\.venv\Scripts\python.exe -m notebook notebooks/00_Demo_Integration.ipynb
+```
+
+Choisir le kernel **HumanForYou SAM**. Dans VS Code, ouvrir le même notebook et
+sélectionner l'interpréteur `sam_ml/.venv/Scripts/python.exe`.
+
 Le client `examples/client.py` peut être repris dans n'importe quel backend Python :
 
 ```python
@@ -120,6 +146,10 @@ Pour un backend JavaScript, utiliser un `fetch` côté serveur vers la même URL
 `Content-Type: application/json` et le même JSON. Traiter les erreurs 422 (entrée),
 503 (poids/intégrité) et les délais d'attente avant de solliciter le LLM. Ne pas lui
 demander de produire une prédiction de remplacement en cas d'erreur.
+
+Pour le dialogue avec le LLM, utiliser [le guide de raccordement](docs/INTEGRATION_CHATBOT.md)
+et `chatbot.bridge.tool_definitions()` / `dispatch_tool_call()`. Le connecteur fournit
+les fonctions autorisées et leurs schémas ; il n'impose aucun fournisseur de LLM.
 
 ## Deux modèles conservés
 
@@ -147,9 +177,16 @@ Voir [les limites scientifiques](docs/CHOIX_MODELES.md).
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-Les tests d'inférence réelle utilisent exclusivement les profils fictifs. Sans les
-poids privés, ces deux tests sont signalés comme ignorés ; les tests du contrat et
-de l'API restent exécutables. Aucun entraînement ni lecture du jeu de test final.
+Les tests d'inférence réelle utilisent exclusivement les profils fictifs. Le clone
+complet doit réussir les **37 tests** sans test ignoré. Des contrôles explicites
+échouent si les poids ou manifestes de distribution manquent ou sont modifiés.
+Aucun entraînement ni lecture du jeu de test final pour ces tests d'intégration.
+
+Les tests unitaires de recherche se lancent séparément depuis `research/`, après
+installation de ses dépendances : `python -m pytest -m unit -q`. Ils utilisent des
+données fictives et peuvent ajuster de minuscules modèles de test ; ils ne relancent
+pas les campagnes sur les données du projet. Les intégrations historiques réelles
+restent exclues de cette commande. Voir [research/README.md](research/README.md).
 
 L'API écoute uniquement sur `127.0.0.1`, sans CORS, pour un appel backend vers backend
 sur le même poste. Elle constitue un prototype local, pas un serveur Internet.

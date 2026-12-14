@@ -1,0 +1,48 @@
+# Environnement et caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Données et sorties locales : les conserver hors de Git
+data/raw/*
+!data/raw/.gitkeep
+data/intermediate/*
+!data/intermediate/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
+!results/figures/modelisation_initiale/
+!results/figures/evaluation/
+!results/figures/optimisation/
+results/metrics/*
+!results/metrics/.gitkeep
+!results/metrics/modelisation_initiale/
+!results/metrics/evaluation/
+!results/metrics/optimisation/
+docs/sources/
+
+# .gitignore ne retire pas les fichiers historiques deja suivis.
+# Aucun push sans revue de l'edition publique : docs/AUDIT_PUBLICATION.md.
+
+# Secrets et fichiers locaux
+.env
+authorizations_private/
+.env.*
+!.env.example
+*.log
+Thumbs.db
+Desktop.ini
+
+# Futur environnement experimental separe
+.venv-11ter/
+
+# Reviewed current aggregate evidence included in this export.
+!results/metrics/amelioration_avancee_v1/
+!results/figures/amelioration_avancee_v1/

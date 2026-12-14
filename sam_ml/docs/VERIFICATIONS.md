@@ -1,53 +1,59 @@
-# Vérifications de livraison — 14 décembre 2026
+# Vérifications de la livraison complète — 14 décembre 2026
 
-## Exécuté localement
+Cette révision complète la première livraison : **les deux poids et leurs manifestes
+sont désormais inclus dans Git**, avec le code de recherche nécessaire. Leur
+publication a été demandée explicitement par Sam. Les originaux restent inchangés.
 
-- **27 tests réussis, zéro échec, zéro test ignoré** dans l'environnement Python de
-  référence. Rapport : [tests_integration.xml](tests_integration.xml).
-- Environnement vérifié : Python 3.12.10 ; scikit-learn 1.9.1 ; Pandas 3.1.2 ;
-  NumPy 2.5.5 ; SciPy 1.18.1 ; Joblib 1.6.0 ; Pytest 9.2.0.
-- Les SHA-256 des deux poids et des deux manifestes d'origine ont été vérifiés
-  avant copie locale. Les originaux n'ont pas été modifiés.
-- Les deux pipelines ont été chargés, avec contrôle des classes, des paramètres
-  effectifs et de l'ordre des caractéristiques. Les transformations produisent
-  respectivement 38 et 39 caractéristiques encodées pour A et C.
-- Les probabilités obtenues par le module de compatibilité de cette livraison
-  sont **strictement identiques** à celles obtenues avec le module original, dans
-  deux processus séparés, sur les seuls exemples fictifs fournis.
-- Le hash des objets en mémoire est inchangé après prédiction ; le hash des
-  fichiers de modèles est également inchangé. Aucun entraînement exécuté.
-- Appel HTTP réel testé sur un port local temporaire ; absence de journalisation
-  des requêtes et réponses vérifiée. Erreurs d'entrée, absence de poids, poids
-  corrompu, contrat modifié, version incompatible, seuil inclusif exact et bonne
-  colonne de probabilité vérifiés.
-- Une exportation propre des seuls fichiers préparés pour Git a été testée dans
-  un dossier temporaire sans poids privés : **24 tests réussis et 3 ignorés**, comme
-  prévu. Le contrat conserve exactement ses octets après normalisation LF.
-- Les catégories nominales inconnues et les notes manquantes ont été testées sur
-  des profils fictifs. Les tests d'intégration interdisent `Pipeline.fit`,
-  `Pipeline.fit_transform` et `GradientBoostingClassifier.fit`.
+## Contrôles réellement exécutés
 
-Le SHA-256 du contrat `models.json` est :
+- **37 tests d'intégration logicielle réussis**, zéro échec, zéro test ignoré.
+  Rapport : [tests_integration.xml](tests_integration.xml).
+- **206 tests unitaires de recherche réussis**, 30 intégrations historiques non
+  exécutées. Rapport : [tests_research.xml](tests_research.xml). Les petits fits
+  fictifs de ces tests ne relancent pas les campagnes sur les données du projet.
+- Python 3.12.10 ; scikit-learn 1.9.1 ; Pandas 3.1.2 ; NumPy 2.5.5 ; SciPy 1.18.1 ;
+  Joblib 1.6.0 ; Pytest 9.2.0. Environnement d'origine utilisé pour les vérifications.
+- Modèles et manifestes contrôlés par leurs SHA-256 d'origine avant chargement.
+  Paramètres effectifs, classes et caractéristiques vérifiés. Transformations de
+  dimension 38 pour A et 39 pour C, avant le classifieur.
+- Probabilités strictement identiques entre le module de compatibilité livré et
+  le module original, dans deux processus séparés, sur les deux profils fictifs.
+- Hash des modèles en mémoire inchangé après prédiction ; hash des fichiers
+  inchangé. Aucun réajustement des modèles livrés et aucun seuil modifié.
+- API réellement appelée en HTTP sur un port local temporaire. Contrôle du bon
+  index de classe positive, du seuil inclusif exact, des schémas, catégories inconnues,
+  valeurs manquantes admissibles et refus des modèles/manifestes altérés.
+- Le pont chatbot ne laisse passer que les deux outils autorisés et leurs arguments
+  validés. Une erreur de service reste une erreur, sans score de remplacement.
+- Absence de journalisation des requêtes et réponses vérifiée par les tests HTTP.
+- Notebook de démonstration exécuté sur les seuls profils fictifs, sans fit.
+- Copie propre des fichiers préparés pour Git testée dans un dossier temporaire,
+  sans accès au projet original : **37 tests ML/chatbot et 206 tests unitaires de
+  recherche réussis**. Les 203 fichiers du manifeste ont été vérifiés avant et
+  après ces tests, avec les poids inclus. Aucune dépendance à un chemin personnel.
+
+SHA-256 du contrat de livraison `models.json` :
 
 ```text
-1817f75e33a4d2e363abe41ccf71d1e527ada03a027de8102b257858911a1a1d
+3b4529fb2d0f5fb85f8d39f2b9e13d8779fd917130a0681432e03ef4da0fb2d3
 ```
 
-Le fichier `.gitattributes` impose LF afin de préserver ses octets après clonage
-sous Windows ou Linux. Cette empreinte et les empreintes des poids protègent contre
-une divergence accidentelle ; ce ne sont pas des signatures cryptographiques.
+L'ajout du chemin des manifestes au contrat a changé son empreinte par rapport à
+la première livraison. Les poids, manifestes d'origine, seuils et paramètres n'ont
+pas changé. Les copies de recherche et manifestes d'origine conservent leurs octets.
+Le contrat d'inférence est imposé en LF pour être portable sous Git.
 
-## Restant à réaliser par l'équipe
+`DISTRIBUTION_MANIFEST.json` répertorie les fichiers livrés, tailles et SHA-256.
+`tools/verify_distribution.py` les vérifie sans charger les Joblib. Il s'agit de
+contrôles d'intégrité, pas de signatures cryptographiques ni d'une garantie de droits.
 
-Le backend, le frontend et le LLM de l'ami ne sont pas présents dans la branche de
-base. Leur raccordement et la validation de la conversation complète restent donc
-à effectuer avec le contrat fourni. Le service testé concerne la partie ML.
+## Périmètre et limites
 
-Les poids sont disponibles localement sur le PC de Sam, mais absents de Git.
-Le destinataire doit les obtenir séparément et vérifier `/health` avant d'utiliser
-la prédiction. Sans eux, trois tests d'intégration sont ignorés et l'API refuse de
-produire un score. Les 24 autres tests restent exécutables.
+Les CSV individuels, OOF, folds individuels, test réservé, secrets, environnements
+virtuels, archives ZIP, anciens poids et supports de cours tiers ne sont pas ajoutés.
+Les notebooks de recherche sont exportés sans sorties ni pièces jointes.
 
-Aucune donnée réelle du test réservé n'a été lue, aucune métrique de test final
-n'a été calculée, aucun seuil et aucun modèle retenu n'ont été changés. Les scores
-de développement ne valent pas validation de production.
+La conversation complète ne peut pas être validée tant que le backend LLM et le
+frontend de l'équipe ne sont pas disponibles. Le service ML et son adaptateur
+d'outils sont exécutables et testés ; ils ne remplacent pas ce travail de raccordement.
+Le test final reste fermé et aucune métrique de test final n'est annoncée.

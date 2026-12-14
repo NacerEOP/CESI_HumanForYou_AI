@@ -3,10 +3,23 @@ __pycache__/
 *.pyc
 .env
 
-# SAM: private weights, local environments and test caches stay local.
+# SAM: only reviewed final artifacts are published; other local files stay local.
 sam_ml/artifacts/*
 !sam_ml/artifacts/.gitkeep
+!sam_ml/artifacts/professional_reference_manifest.json
+!sam_ml/artifacts/candidate_manifest.json
 .pytest_cache/
 sam_ml/.venv*/
 *.joblib
 *.pkl
+sam_ml/research/data/**
+!sam_ml/research/data/**/
+!sam_ml/research/data/**/.gitkeep
+sam_ml/research/authorizations_private/
+sam_ml/research/models/**
+!sam_ml/research/models/.gitkeep
+sam_ml/research/results/metrics/*private*/
+sam_ml/research/.venv*/
+# Exact reviewed deployment artifacts are intentionally included on SAM.
+!sam_ml/artifacts/A.joblib
+!sam_ml/artifacts/C.joblib

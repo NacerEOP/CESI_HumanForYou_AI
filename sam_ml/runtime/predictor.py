@@ -14,7 +14,7 @@ import pandas as pd
 from development_protocol import ORDINAL_DOMAINS
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT_SHA256 = '1817f75e33a4d2e363abe41ccf71d1e527ada03a027de8102b257858911a1a1d'
+CONTRACT_SHA256 = '3b4529fb2d0f5fb85f8d39f2b9e13d8779fd917130a0681432e03ef4da0fb2d3'
 
 
 class InputError(ValueError):
@@ -102,6 +102,14 @@ class Predictor:
         path = (self.root / spec['artifact']).resolve()
         if not path.is_relative_to(self.root) or sha256(path) != spec['sha256']:
             raise IntegrityError('Untrusted model hash')
+        manifest_path = self.root / spec['manifest']
+        if sha256(manifest_path) != spec['source_manifest_sha256']:
+            raise IntegrityError('Untrusted source manifest hash')
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        if (manifest['model_sha256'] != spec['sha256']
+                or manifest['threshold'] != spec['threshold']
+                or manifest['config']['features'] != spec['features']):
+            raise IntegrityError('Source manifest disagrees with inference contract')
         if name not in self._models:
             # Joblib is executable serialization: only the verified trusted files are allowed.
             model = joblib.load(path)
@@ -136,6 +144,8 @@ class Predictor:
             # Recheck disk integrity after inference as well.
             if sha256(self.root / spec['artifact']) != spec['sha256']:
                 raise IntegrityError('Model file changed during prediction')
+            if sha256(self.root / spec['manifest']) != spec['source_manifest_sha256']:
+                raise IntegrityError('Source manifest changed during prediction')
         return {
             'model': name, 'version': self.spec['version'], 'model_sha256': spec['sha256'],
             'probability_attrition': probability, 'threshold': spec['threshold'],
