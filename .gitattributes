@@ -2,8 +2,8 @@
 sam_ml/** text eol=lf
 README.md text eol=lf
 POUR_NACER.md text eol=lf
-MODELES_SAM.zip binary
-MODELES_SAM.zip.sha256 text eol=lf
+MODELES_POUR_NACER.zip binary
+MODELES_POUR_NACER.zip.sha256 text eol=lf
 # Frozen source/protocol copies and original manifests retain their SHA-256 bytes.
 sam_ml/research/** -text
 sam_ml/artifacts/*.json -text

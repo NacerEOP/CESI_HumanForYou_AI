@@ -5,7 +5,7 @@ n'apparaissent pas lorsque tu regardes `master` ou ta branche `Nacer`.
 
 ## Téléchargement conseillé
 
-➡️ **[Ouvrir MODELES_SAM.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_SAM.zip)** puis cliquer **Download raw**.
+➡️ **[Ouvrir MODELES_POUR_NACER.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_POUR_NACER.zip)** puis cliquer **Download raw**.
 
 Ouvre le lien en étant connecté à ton compte ayant accès au dépôt. L'accès anonyme
 renvoie actuellement 404. Depuis ton clone, tu peux aussi récupérer seulement le
@@ -13,7 +13,7 @@ ZIP sans changer ta branche :
 
 ```powershell
 git fetch origin
-git restore --source=origin/SAM --worktree -- MODELES_SAM.zip
+git restore --source=origin/SAM --worktree -- MODELES_POUR_NACER.zip
 ```
 
 Extrais le ZIP et ouvre son `README.md`. Il contient seulement les deux pipelines
@@ -40,4 +40,4 @@ les modèles retenus. Le test final reste fermé et les poids sont inchangés.
 
 Kit vérifié le 16 décembre 2026 depuis une extraction isolée : chargement A/C,
 prédictions identiques aux originaux, script Python et disponibilité HTTP des deux
-modèles contrôlés. L'archive contient 15 fichiers et pèse environ 109 Kio.
+modèles contrôlés. L'archive contient 21 fichiers et pèse environ 116 Kio.

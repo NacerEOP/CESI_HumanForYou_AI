@@ -59,6 +59,10 @@ Le serveur local du LLM et le frontend ne sont pas inclus dans ce kit de modèle
 Le backend transmet au LLM le résultat structuré, sans lui demander d'inventer les
 caractéristiques, le score ou une explication causale du départ.
 
+Le dossier `chatbot/` fournit les schémas d'outils, les instructions système et
+l'adaptateur d'appel pour le backend du LLM. `examples/client.py` fournit un client
+HTTP. Le guide complet de raccordement est dans `docs/INTEGRATION_CHATBOT.md`.
+
 **scikit-learn doit rester en 1.9.1**, avec les versions de `requirements.txt`.
 Le requirements racine du dépôt utilise une autre version : conserver ce venv
 séparé. Garder `development_protocol.py` : les Joblib référencent ses classes de

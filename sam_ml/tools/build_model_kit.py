@@ -11,6 +11,8 @@ FILES = [
     'models.json', 'development_protocol.py', 'requirements.txt', 'utiliser_modele.py',
     'runtime/__init__.py', 'runtime/predictor.py', 'runtime/server.py',
     'examples/request_A.json', 'examples/request_C.json',
+    'examples/client.py', 'chatbot/__init__.py', 'chatbot/bridge.py',
+    'chatbot/tools.json', 'chatbot/SYSTEM_PROMPT.txt', 'docs/INTEGRATION_CHATBOT.md',
 ]
 
 
@@ -25,15 +27,15 @@ def main():
     manifest = {'files':[dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
                          for name,data in sorted(entries.items())]}
     entries['KIT_MANIFEST_SHA256.json'] = (json.dumps(manifest, indent=2)+'\n').encode('utf-8')
-    target = ROOT.parent/'MODELES_SAM.zip'
+    target = ROOT.parent/'MODELES_POUR_NACER.zip'
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
         for name,data in sorted(entries.items()):
-            info = ZipInfo('MODELES_SAM/'+name, date_time=(2026,12,16,0,0,0))
+            info = ZipInfo('MODELES_POUR_NACER/'+name, date_time=(2026,12,16,0,0,0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    target.with_suffix('.zip.sha256').write_text(digest+'  MODELES_SAM.zip\n',encoding='ascii',newline='\n')
+    target.with_suffix('.zip.sha256').write_text(digest+'  '+target.name+'\n',encoding='ascii',newline='\n')
     print(f'{len(entries)} files, {target.stat().st_size} bytes; SHA-256 {digest}')
 
 

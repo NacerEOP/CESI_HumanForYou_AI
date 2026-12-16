@@ -61,8 +61,8 @@
     },
     {
       "path": "docs/CHOIX_MODELES.md",
-      "bytes": 3520,
-      "sha256": "0535efe88b8167074918eca2753671b0204f5a71b40625e6bbc0b4b986e67f5c"
+      "bytes": 3527,
+      "sha256": "0baedea064fb534fa08b15807d2f5e7371a0a7d62769bd699da72e8e6bbebd94"
     },
     {
       "path": "docs/INTEGRATION_CHATBOT.md",
@@ -71,8 +71,8 @@
     },
     {
       "path": "docs/README_KIT_MODELES.md",
-      "bytes": 3768,
-      "sha256": "6280ee7f83db03ae4288b12abd8eced06d95820932382a40deab7e1c7cf87141"
+      "bytes": 4014,
+      "sha256": "33dcf7dc4787e102122bc61712e1dad7dec5ddfe6c244c22a5d6cb07cafa1393"
     },
     {
       "path": "docs/VERIFICATIONS.md",
@@ -1011,8 +1011,8 @@
     },
     {
       "path": "tools/build_model_kit.py",
-      "bytes": 2108,
-      "sha256": "7f9f91de91cd9f1a3f25885f7c0b5029afbe03c36b150d2a55d96103b7066574"
+      "bytes": 2278,
+      "sha256": "36624283f6d72d918a731091acf86caa8fbb88e91fbaeb12640fab76c678f85b"
     },
     {
       "path": "tools/export_research.py",
