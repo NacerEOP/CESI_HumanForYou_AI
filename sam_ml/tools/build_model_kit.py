@@ -18,6 +18,7 @@ FILES = [
     'integration/verifier_services.py', 'integration/feature_schema.json', 'integration/openapi.json',
     'frontend/api.ts', 'frontend/demo.html', 'docs/DEMARRAGE_NACER.md',
     'docs/FRONTEND_REACT_NACER.md', 'docs/VERIFICATIONS_OLLAMA.md',
+    'docs/ARCHITECTURE_NACER.md',
     'examples/chat_general.json', 'examples/chat_simulation_A.json', 'examples/chat_simulation_C.json',
     'examples/profile_A.json', 'examples/profile_C.json',
 ]

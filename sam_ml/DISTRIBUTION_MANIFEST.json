@@ -60,14 +60,19 @@
       "sha256": "1e77bda605a0f5922dcdff5a67e0cd8093b23537b82239c388abcc576aea65de"
     },
     {
+      "path": "docs/ARCHITECTURE_NACER.md",
+      "bytes": 9424,
+      "sha256": "9b1102bcffbcb7ed47df21209485fe39879bf2f2f45a8fa6039bc2487f6f3292"
+    },
+    {
       "path": "docs/CHOIX_MODELES.md",
       "bytes": 3527,
       "sha256": "0baedea064fb534fa08b15807d2f5e7371a0a7d62769bd699da72e8e6bbebd94"
     },
     {
       "path": "docs/DEMARRAGE_NACER.md",
-      "bytes": 7054,
-      "sha256": "c3a0b31446dcda409e1ffc2fbfb5f80ff0078ef166b9a3eefc501491fd928a5d"
+      "bytes": 7143,
+      "sha256": "3c2fa5b6e4e528b1dbc5e9ece4567cfe14980011a1e7bc347c52e22b96cd385b"
     },
     {
       "path": "docs/FRONTEND_REACT_NACER.md",
@@ -1116,8 +1121,8 @@
     },
     {
       "path": "tools/build_model_kit.py",
-      "bytes": 2966,
-      "sha256": "a4ac43930f6021232720abb2ae85e12a43a5ac7243decf373f256f7fdbd16482"
+      "bytes": 3000,
+      "sha256": "18837b5d35448d1cf87dd605a511f3a797dcb0314fe3d52d7d510d376347da25"
     },
     {
       "path": "tools/export_research.py",

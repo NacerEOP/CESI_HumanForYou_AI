@@ -1,5 +1,9 @@
 # Nacer : kit complet des modèles et du raccordement Ollama
 
+**Commencer par [l'architecture à suivre](sam_ml/docs/ARCHITECTURE_NACER.md)** :
+schémas des composants et des échanges, responsabilités, fichiers, ports et ordre
+de raccordement à ton frontend React/Vite. Elle est aussi incluse dans le ZIP.
+
 **Branche : `SAM`.** Les modèles étaient déjà dans `sam_ml/artifacts/` ; ils
 n'apparaissent pas lorsque tu regardes `master` ou ta branche `Nacer`.
 
@@ -53,4 +57,4 @@ prédictions identiques aux originaux, script Python et disponibilité HTTP des 
 modèles contrôlés. Le kit est complété par le backend et le client Ollama :
 50 tests réussis avec les vrais A/C et un Ollama simulé. Le vrai LLM et ton frontend
 complet restent à tester sur ton PC ; la commande `verifier_services.py --chat`
-est fournie pour cela. L'archive contient 40 fichiers, environ 142 Kio.
+est fournie pour cela. L'archive contient 41 fichiers.

@@ -1,5 +1,7 @@
 # Nacer — relier le frontend, Ollama et les modèles
 
+Vue d'ensemble et rôle de chacun : **[ARCHITECTURE_NACER.md](ARCHITECTURE_NACER.md)**.
+
 Le kit est prévu pour le frontend **React + TypeScript + Vite** observé dans
 `HumanForYouAssistant/` sur ta branche `Nacer`, et pour **Ollama**, confirmé par Sam.
 Il contient un backend local fonctionnel, un client TypeScript à copier, une page
