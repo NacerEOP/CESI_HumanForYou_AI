@@ -1,5 +1,10 @@
 # Modèles de Sam — kit minimal pour Nacer
 
+**Pour relier ton chatbot à Ollama et aux modèles, commence par
+[docs/DEMARRAGE_NACER.md](DEMARRAGE_NACER.md).** Le kit contient le backend
+local, le client TypeScript à copier dans React/Vite, une page de démonstration,
+la configuration Ollama, le contrat OpenAPI et les exemples de requêtes.
+
 Ce dossier contient les deux pipelines entraînés, leurs manifestes et le code
 nécessaire pour les charger. Les prétraitements sont déjà appris dans les objets
 Joblib. Aucun entraînement n'est nécessaire pour faire une prédiction.
@@ -62,6 +67,15 @@ caractéristiques, le score ou une explication causale du départ.
 Le dossier `chatbot/` fournit les schémas d'outils, les instructions système et
 l'adaptateur d'appel pour le backend du LLM. `examples/client.py` fournit un client
 HTTP. Le guide complet de raccordement est dans `docs/INTEGRATION_CHATBOT.md`.
+
+Le backend prêt à lancer est `python -m integration.backend` (port 8080) ; il
+appelle le ML sur 8081 puis Ollama sur 11434. Renseigner le LLM déjà installé dans
+`integration/.env`, à partir de `.env.example`. Le LLM n'est pas inclus dans le ZIP.
+Les modèles RH A/C sont inclus et prêts à charger.
+
+Les vérifications et leurs limites sont dans `docs/VERIFICATIONS_OLLAMA.md` : la
+chaîne a été testée avec un Ollama simulé, pas avec un vrai LLM sur ce PC. Nacer
+dispose d'une commande `--chat` pour vérifier son installation réelle.
 
 **scikit-learn doit rester en 1.9.1**, avec les versions de `requirements.txt`.
 Le requirements racine du dépôt utilise une autre version : conserver ce venv

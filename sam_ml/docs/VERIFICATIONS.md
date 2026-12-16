@@ -1,5 +1,11 @@
 # Vérifications de la livraison complète — 14 décembre 2026
 
+Mise à jour du 16 décembre : le backend Ollama et le client TypeScript sont
+ajoutés. **50 tests réussissent désormais**, dont les 37 précédents. Le rapport
+XML est actualisé ; le périmètre réel (Ollama simulé, vrais modèles A/C) est décrit
+dans [VERIFICATIONS_OLLAMA.md](VERIFICATIONS_OLLAMA.md). Les preuves historiques
+ci-dessous documentent aussi la première livraison.
+
 Cette révision complète la première livraison : **les deux poids et leurs manifestes
 sont désormais inclus dans Git**, avec le code de recherche nécessaire. Leur
 publication a été demandée explicitement par Sam. Les originaux restent inchangés.
@@ -53,7 +59,7 @@ Les CSV individuels, OOF, folds individuels, test réservé, secrets, environnem
 virtuels, archives ZIP, anciens poids et supports de cours tiers ne sont pas ajoutés.
 Les notebooks de recherche sont exportés sans sorties ni pièces jointes.
 
-La conversation complète ne peut pas être validée tant que le backend LLM et le
-frontend de l'équipe ne sont pas disponibles. Le service ML et son adaptateur
-d'outils sont exécutables et testés ; ils ne remplacent pas ce travail de raccordement.
+Le backend Ollama et le client TypeScript sont désormais fournis. La conversation
+a été testée via HTTP avec les vrais modèles A/C et un Ollama simulé. Le vrai LLM
+et le frontend complet de Nacer restent à valider sur son poste.
 Le test final reste fermé et aucune métrique de test final n'est annoncée.

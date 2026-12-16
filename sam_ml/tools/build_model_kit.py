@@ -13,6 +13,13 @@ FILES = [
     'examples/request_A.json', 'examples/request_C.json',
     'examples/client.py', 'chatbot/__init__.py', 'chatbot/bridge.py',
     'chatbot/tools.json', 'chatbot/SYSTEM_PROMPT.txt', 'docs/INTEGRATION_CHATBOT.md',
+    'integration/__init__.py', 'integration/config.py', 'integration/services.py',
+    'integration/backend.py', 'integration/.env.example', 'integration/demarrer.ps1',
+    'integration/verifier_services.py', 'integration/feature_schema.json', 'integration/openapi.json',
+    'frontend/api.ts', 'frontend/demo.html', 'docs/DEMARRAGE_NACER.md',
+    'docs/FRONTEND_REACT_NACER.md', 'docs/VERIFICATIONS_OLLAMA.md',
+    'examples/chat_general.json', 'examples/chat_simulation_A.json', 'examples/chat_simulation_C.json',
+    'examples/profile_A.json', 'examples/profile_C.json',
 ]
 
 
@@ -23,7 +30,8 @@ def main():
             if hashlib.sha256((ROOT/model[key]).read_bytes()).hexdigest() != model[expected]:
                 raise ValueError('Untrusted model or manifest')
     entries = {name:(ROOT/name).read_bytes() for name in FILES}
-    entries['README.md'] = (ROOT/'docs/README_KIT_MODELES.md').read_bytes()
+    readme = (ROOT/'docs/README_KIT_MODELES.md').read_text(encoding='utf-8')
+    entries['README.md'] = readme.replace('](DEMARRAGE_NACER.md)', '](docs/DEMARRAGE_NACER.md)').encode('utf-8')
     manifest = {'files':[dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
                          for name,data in sorted(entries.items())]}
     entries['KIT_MANIFEST_SHA256.json'] = (json.dumps(manifest, indent=2)+'\n').encode('utf-8')

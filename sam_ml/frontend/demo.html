@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanForYou — démonstration locale</title>
+<style>
+  body{font:16px system-ui;margin:0;background:#f4f7f7;color:#173637}main{max-width:900px;margin:30px auto;padding:24px}
+  section{background:white;padding:22px;margin:18px 0;border:1px solid #d4e2df;border-radius:12px}h1{margin-bottom:8px}
+  button{background:#176457;color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer;margin:5px 5px 5px 0}
+  button:disabled{opacity:.5;cursor:wait}textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a9bfba;border-radius:6px;font:inherit}
+  #profile{font:13px monospace;min-height:210px}pre{white-space:pre-wrap;word-break:break-word;background:#f4f7f7;padding:14px;border-radius:8px}
+  label{display:block;margin:12px 0}.note{color:#486763;font-size:14px}#status{font-weight:600}a{color:#176457}
+</style>
+<main>
+  <h1>HumanForYou · intégration locale</h1>
+  <p class="note">Page de démonstration pour Nacer. Les profils chargés sont fictifs ; aucune décision RH individuelle.</p>
+  <section><button id="health">Vérifier les services</button><span id="status">Non vérifiés</span><pre id="healthResult" hidden></pre></section>
+  <section>
+    <h2>Profil pour une simulation</h2>
+    <button id="exampleA">Exemple fictif A · sans badgeages</button><button id="exampleC">Exemple fictif C · avec présence</button>
+    <textarea id="profile" aria-label="Profil structuré JSON" placeholder='{"model":"A","features":{...}}'></textarea>
+    <label><input id="confirmed" type="checkbox"> Je confirme les valeurs de ce profil pour la simulation.</label>
+    <button id="predict">Calculer uniquement le score ML</button>
+    <p class="note">Sans confirmation, le chat reste général et ne calcule aucun score. Toute modification du profil annule sa confirmation.</p>
+    <h3>Résultat officiel du modèle</h3><pre id="prediction">Aucune simulation exécutée.</pre>
+  </section>
+  <section>
+    <h2>Conversation avec Ollama</h2>
+    <textarea id="message" rows="3" aria-label="Message" placeholder="Pose une question générale, ou demande une explication du profil confirmé."></textarea>
+    <button id="send">Envoyer</button><button id="clear">Effacer la conversation</button>
+    <pre id="conversation">Aucun message.</pre>
+    <p class="note">Les nombres du bloc officiel proviennent du ML. La réponse du LLM est une reformulation qui peut contenir des erreurs.</p>
+  </section>
+</main>
+<script type="module">
+  const base = 'http://127.0.0.1:8080/api';
+  const element = id => document.getElementById(id);
+  let history = [];
+  const showPrediction = prediction => { element('prediction').textContent = prediction ? JSON.stringify(prediction, null, 2) : 'Aucune simulation exécutée.'; };
+  async function api(path, payload) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 120000);
+    try {
+      const response = await fetch(base + path, {method: payload === undefined ? 'GET' : 'POST',
+        headers: payload === undefined ? {} : {'Content-Type':'application/json'},
+        body: payload === undefined ? undefined : JSON.stringify(payload), signal: controller.signal});
+      const data = await response.json();
+      if (!response.ok) {
+        if (data.prediction) showPrediction(data.prediction);
+        throw new Error(data.message || data.error || 'Service indisponible');
+      }
+      return data;
+    } finally {clearTimeout(timer);}
+  }
+  function profile() {
+    if (!element('confirmed').checked) throw new Error('Confirme le profil avant une simulation.');
+    return {...JSON.parse(element('profile').value), confirmed:true};
+  }
+  element('profile').addEventListener('input', () => {element('confirmed').checked = false;showPrediction(null);});
+  element('health').onclick = async () => {
+    try {const data=await api('/health');element('healthResult').hidden=false;element('healthResult').textContent=JSON.stringify(data,null,2);element('status').textContent=data.ml?.models_ready?.A&&data.ml?.models_ready?.C&&data.ollama?.model_available?'Services prêts':'Configuration à compléter';}
+    catch(error){element('status').textContent=error.message;}
+  };
+  for (const model of ['A','C']) element('example'+model).onclick = async () => {
+    try {element('profile').value=JSON.stringify(await api('/examples/'+model),null,2);element('confirmed').checked=false;showPrediction(null);}
+    catch(error){element('status').textContent=error.message;}
+  };
+  element('predict').onclick = async () => {
+    try {showPrediction((await api('/predict',profile())).prediction);element('status').textContent='Score ML reçu';}
+    catch(error){element('status').textContent=error.message;}
+  };
+  element('send').onclick = async () => {
+    const message=element('message').value.trim();if(!message)return;
+    element('send').disabled=true;element('status').textContent='Ollama répond…';showPrediction(null);
+    try {
+      const body={message,history:history.slice(-20)};
+      if(element('confirmed').checked)body.profile=profile();
+      const data=await api('/chat',body);
+      history.push({role:'user',content:message},{role:'assistant',content:data.answer});
+      element('conversation').textContent=history.map(m=>(m.role==='user'?'Vous : ':'Ollama : ')+m.content).join('\n\n');
+      showPrediction(data.prediction);element('message').value='';element('status').textContent='Réponse reçue';
+    } catch(error){element('status').textContent=error.message;}
+    finally{element('send').disabled=false;}
+  };
+  element('clear').onclick=()=>{history=[];element('conversation').textContent='Aucun message.';showPrediction(null);element('status').textContent='Conversation effacée.';};
+</script>
+</html>

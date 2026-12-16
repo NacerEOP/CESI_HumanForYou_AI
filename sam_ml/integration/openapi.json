@@ -1,0 +1,921 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HumanForYou local backend for Nacer",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schema": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/examples/A": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/examples/C": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/predict": {
+      "post": {
+        "description": "Confirmed structured profile -> frozen ML, no LLM call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ProfileA"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ProfileC"
+                  }
+                ]
+              },
+              "example": {
+                "model": "A",
+                "features": {
+                  "business_travel": "Travel_Rarely",
+                  "department": "Research & Development",
+                  "distance_from_home": 10,
+                  "education": 3,
+                  "education_field": "Life Sciences",
+                  "job_level": 2,
+                  "job_role": "Research Scientist",
+                  "monthly_income": 50000,
+                  "num_companies_worked": 2,
+                  "percent_salary_hike": 12,
+                  "stock_option_level": 0,
+                  "total_working_years": 8,
+                  "training_times_last_year": 3,
+                  "years_at_company": 5,
+                  "years_since_last_promotion": 2,
+                  "years_with_current_manager": 3,
+                  "job_involvement": 3,
+                  "performance_rating": 3,
+                  "environment_satisfaction": 3,
+                  "job_satisfaction": 3,
+                  "work_life_balance": 3
+                },
+                "confirmed": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "prediction": {
+                      "$ref": "#/components/schemas/Prediction"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "description": "Local Ollama chat; an optional confirmed profile triggers ML before explanation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "response_source": {
+                      "const": "ollama"
+                    },
+                    "notice": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProfileA": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "features",
+          "confirmed"
+        ],
+        "properties": {
+          "model": {
+            "const": "A"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "business_travel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "department": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "distance_from_home": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "education": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  null
+                ],
+                "minimum": 0
+              },
+              "education_field": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "job_level": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  null
+                ],
+                "minimum": 0
+              },
+              "job_role": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "monthly_income": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "num_companies_worked": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "percent_salary_hike": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "stock_option_level": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  null
+                ],
+                "minimum": 0
+              },
+              "total_working_years": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_times_last_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_at_company": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_since_last_promotion": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_with_current_manager": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "job_involvement": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "performance_rating": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "environment_satisfaction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "job_satisfaction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "work_life_balance": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "business_travel",
+              "department",
+              "distance_from_home",
+              "education",
+              "education_field",
+              "job_level",
+              "job_role",
+              "monthly_income",
+              "num_companies_worked",
+              "percent_salary_hike",
+              "stock_option_level",
+              "total_working_years",
+              "training_times_last_year",
+              "years_at_company",
+              "years_since_last_promotion",
+              "years_with_current_manager",
+              "job_involvement",
+              "performance_rating",
+              "environment_satisfaction",
+              "job_satisfaction",
+              "work_life_balance"
+            ],
+            "additionalProperties": false
+          },
+          "confirmed": {
+            "const": true,
+            "description": "Explicit confirmation by the user, never inferred from LLM output."
+          }
+        }
+      },
+      "ProfileC": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "features",
+          "confirmed"
+        ],
+        "properties": {
+          "model": {
+            "const": "C"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "business_travel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "department": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "distance_from_home": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "education": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  null
+                ],
+                "minimum": 0
+              },
+              "education_field": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "job_level": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  null
+                ],
+                "minimum": 0
+              },
+              "job_role": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "monthly_income": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "num_companies_worked": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "percent_salary_hike": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "stock_option_level": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  null
+                ],
+                "minimum": 0
+              },
+              "total_working_years": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "training_times_last_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_at_company": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_since_last_promotion": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "years_with_current_manager": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "job_involvement": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "performance_rating": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "environment_satisfaction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "job_satisfaction": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "work_life_balance": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  null
+                ],
+                "minimum": 0
+              },
+              "AverageDailyHours": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 24,
+                "description": "Observed mean valid presence in decimal hours; never invented."
+              }
+            },
+            "required": [
+              "business_travel",
+              "department",
+              "distance_from_home",
+              "education",
+              "education_field",
+              "job_level",
+              "job_role",
+              "monthly_income",
+              "num_companies_worked",
+              "percent_salary_hike",
+              "stock_option_level",
+              "total_working_years",
+              "training_times_last_year",
+              "years_at_company",
+              "years_since_last_promotion",
+              "years_with_current_manager",
+              "job_involvement",
+              "performance_rating",
+              "environment_satisfaction",
+              "job_satisfaction",
+              "work_life_balance",
+              "AverageDailyHours"
+            ],
+            "additionalProperties": false
+          },
+          "confirmed": {
+            "const": true,
+            "description": "Explicit confirmation by the user, never inferred from LLM output."
+          }
+        }
+      },
+      "ChatRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "history": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "content"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "content": {
+                  "type": "string",
+                  "maxLength": 8000
+                }
+              }
+            }
+          },
+          "profile": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProfileA"
+              },
+              {
+                "$ref": "#/components/schemas/ProfileC"
+              }
+            ]
+          }
+        }
+      },
+      "Prediction": {
+        "type": "object",
+        "required": [
+          "model",
+          "probability_attrition",
+          "threshold",
+          "prediction",
+          "model_sha256",
+          "status"
+        ],
+        "properties": {
+          "model": {
+            "enum": [
+              "A",
+              "C"
+            ]
+          },
+          "probability_attrition": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "prediction": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "model_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "const": "academic_development_only"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,12 @@
 # Contribution SAM — interface des modèles HumanForYou
 
+**Nacer utilise Ollama : [guide de démarrage complet](docs/DEMARRAGE_NACER.md).**
+`MODELES_POUR_NACER.zip` à la racine contient les modèles, le backend Ollama,
+le client TypeScript, la page de démonstration et la configuration d'intégration.
+
 Oui, le frontend du chatbot, son backend, un LLM local et nos modèles peuvent
-fonctionner ensemble. Cette contribution fournit le service ML ; le frontend et le
-LLM restent à raccorder dans le backend de votre équipe.
+fonctionner ensemble. Cette contribution fournit le service ML et un backend
+Ollama prêt à lancer. Nacer peut y raccorder son frontend via le client TypeScript.
 
 ```mermaid
 flowchart LR
@@ -178,9 +182,13 @@ Voir [les limites scientifiques](docs/CHOIX_MODELES.md).
 ```
 
 Les tests d'inférence réelle utilisent exclusivement les profils fictifs. Le clone
-complet doit réussir les **37 tests** sans test ignoré. Des contrôles explicites
+complet doit réussir les **50 tests** dans l'environnement de référence. Des contrôles explicites
 échouent si les poids ou manifestes de distribution manquent ou sont modifiés.
 Aucun entraînement ni lecture du jeu de test final pour ces tests d'intégration.
+
+Le contrôle du client TypeScript dans pytest requiert Node.js (vérifié avec
+24.14.1). Le backend Python et la page HTML de démonstration fonctionnent sans Node.
+Les tests Ollama utilisent un serveur simulé : [périmètre vérifié](docs/VERIFICATIONS_OLLAMA.md).
 
 Les tests unitaires de recherche se lancent séparément depuis `research/`, après
 installation de ses dépendances : `python -m pytest -m unit -q`. Ils utilisent des
@@ -188,12 +196,13 @@ données fictives et peuvent ajuster de minuscules modèles de test ; ils ne rel
 pas les campagnes sur les données du projet. Les intégrations historiques réelles
 restent exclues de cette commande. Voir [research/README.md](research/README.md).
 
-L'API écoute uniquement sur `127.0.0.1`, sans CORS, pour un appel backend vers backend
+L'API ML (8081) écoute uniquement sur `127.0.0.1`, sans CORS, pour un appel backend vers backend
 sur le même poste. Elle constitue un prototype local, pas un serveur Internet.
 Sur plusieurs machines ou pour une mise en production, l'équipe devra fournir un
 serveur adapté, authentification, TLS, contrôle d'accès, limites de requêtes et une
-gestion explicite de la confidentialité. Le LLM et le frontend n'ont pas encore été
-testés ensemble avec cette API, car leur code n'est pas présent dans ce dépôt.
+gestion explicite de la confidentialité. Le backend Ollama (8080) autorise les
+origines Vite définies dans sa configuration. Le kit a été testé avec un Ollama
+simulé ; un vrai LLM et le frontend complet de Nacer restent à valider sur son PC.
 
 Le jeu de test final demeure fermé. La validation de développement sur des données
 artificiellement répétées ne démontre pas une validité RH réelle. Ne pas utiliser

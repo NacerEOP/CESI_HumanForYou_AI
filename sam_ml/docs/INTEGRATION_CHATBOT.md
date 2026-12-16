@@ -1,5 +1,11 @@
 # Raccordement du chatbot local
 
+Actualisation Ollama du 16 décembre : un backend prêt à lancer est maintenant
+livré dans `integration/backend.py`, avec client TypeScript et page de démo.
+Commencer par [DEMARRAGE_NACER.md](DEMARRAGE_NACER.md). L'adaptateur d'outils décrit
+ci-dessous reste disponible pour une autre orchestration ; le backend fourni
+calcule le score depuis le profil confirmé avant la reformulation par Ollama.
+
 La livraison contient tout ce qui est nécessaire **côté ML** : pipelines entraînés,
 prétraitements appris, seuils, classes de compatibilité, API, contrat et tests.
 Elle contient également l'adaptateur d'outils à intégrer au backend du LLM. Le

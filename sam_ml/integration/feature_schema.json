@@ -1,0 +1,217 @@
+{
+  "business_travel": {
+    "label": "Déplacements professionnels",
+    "unit": "catégorie",
+    "dtype": "string",
+    "nullable": true,
+    "known_categories": [
+      "Non-Travel",
+      "Travel_Frequently",
+      "Travel_Rarely"
+    ],
+    "unknown_category_policy": "accepted by frozen encoder; interpretation limited"
+  },
+  "department": {
+    "label": "Département",
+    "unit": "catégorie",
+    "dtype": "string",
+    "nullable": true,
+    "known_categories": [
+      "Human Resources",
+      "Research & Development",
+      "Sales"
+    ],
+    "unknown_category_policy": "accepted by frozen encoder; interpretation limited"
+  },
+  "distance_from_home": {
+    "label": "Distance domicile-travail",
+    "unit": "unité du jeu CESI, sans conversion présumée",
+    "dtype": "Float64",
+    "nullable": true
+  },
+  "education": {
+    "label": "Niveau d’études",
+    "unit": "code ordinal 1 à 5",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "education_field": {
+    "label": "Domaine d’études",
+    "unit": "catégorie",
+    "dtype": "string",
+    "nullable": true,
+    "known_categories": [
+      "Human Resources",
+      "Life Sciences",
+      "Marketing",
+      "Medical",
+      "Other",
+      "Technical Degree"
+    ],
+    "unknown_category_policy": "accepted by frozen encoder; interpretation limited"
+  },
+  "job_level": {
+    "label": "Niveau hiérarchique",
+    "unit": "code ordinal 1 à 5",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "job_role": {
+    "label": "Métier",
+    "unit": "catégorie",
+    "dtype": "string",
+    "nullable": true,
+    "known_categories": [
+      "Healthcare Representative",
+      "Human Resources",
+      "Laboratory Technician",
+      "Manager",
+      "Manufacturing Director",
+      "Research Director",
+      "Research Scientist",
+      "Sales Executive",
+      "Sales Representative"
+    ],
+    "unknown_category_policy": "accepted by frozen encoder; interpretation limited"
+  },
+  "monthly_income": {
+    "label": "Revenu mensuel",
+    "unit": "INR par mois",
+    "dtype": "Float64",
+    "nullable": true
+  },
+  "num_companies_worked": {
+    "label": "Nombre d’entreprises précédentes selon le sujet",
+    "unit": "nombre entier",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "percent_salary_hike": {
+    "label": "Augmentation salariale en 2015",
+    "unit": "pourcentage, exemple 12 pour 12 %",
+    "dtype": "Float64",
+    "nullable": true
+  },
+  "stock_option_level": {
+    "label": "Niveau de stock-options",
+    "unit": "code ordinal 0 à 3",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "total_working_years": {
+    "label": "Expérience professionnelle selon le sujet",
+    "unit": "années",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "training_times_last_year": {
+    "label": "Formation en 2015",
+    "unit": "jours selon CESI ; nom ambigu, ne pas convertir en occurrences",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "years_at_company": {
+    "label": "Ancienneté dans l’entreprise",
+    "unit": "années",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "years_since_last_promotion": {
+    "label": "Dernière évolution individuelle",
+    "unit": "années ; CESI décrit une augmentation, le nom évoque une promotion",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "years_with_current_manager": {
+    "label": "Ancienneté avec le manager actuel",
+    "unit": "années",
+    "dtype": "Int64",
+    "nullable": true
+  },
+  "job_involvement": {
+    "label": "Implication évaluée par le manager",
+    "unit": "note 1 à 4",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "performance_rating": {
+    "label": "Performance évaluée par le manager",
+    "unit": "note 1 à 4",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "environment_satisfaction": {
+    "label": "Satisfaction envers l’environnement",
+    "unit": "note 1 à 4",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "job_satisfaction": {
+    "label": "Satisfaction au travail",
+    "unit": "note 1 à 4",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "work_life_balance": {
+    "label": "Équilibre vie professionnelle/personnelle",
+    "unit": "note 1 à 4",
+    "dtype": "Int64",
+    "nullable": true,
+    "allowed_values": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "AverageDailyHours": {
+    "label": "Présence journalière moyenne observée",
+    "unit": "heures décimales, exemple 8.5 pour 8 h 30",
+    "dtype": "Float64",
+    "nullable": false
+  }
+}

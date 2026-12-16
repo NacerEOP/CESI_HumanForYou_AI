@@ -1,4 +1,4 @@
-# Nacer : prends uniquement le kit des modèles
+# Nacer : kit complet des modèles et du raccordement Ollama
 
 **Branche : `SAM`.** Les modèles étaient déjà dans `sam_ml/artifacts/` ; ils
 n'apparaissent pas lorsque tu regardes `master` ou ta branche `Nacer`.
@@ -16,9 +16,19 @@ git fetch origin
 git restore --source=origin/SAM --worktree -- MODELES_POUR_NACER.zip
 ```
 
-Extrais le ZIP et ouvre son `README.md`. Il contient seulement les deux pipelines
-entraînés, leurs manifestes, les dépendances et le code indispensable pour les
-charger, avec deux exemples fictifs. Tu n'as pas besoin du dossier `research/`.
+Extrais le ZIP et ouvre son `README.md`. Il contient les deux pipelines entraînés,
+leurs manifestes, les dépendances, le backend Ollama, le client frontend et les
+exemples fictifs. Tu n'as pas besoin du dossier `research/`.
+
+Pour ton frontend React/Vite et Ollama, commencer par **`docs/DEMARRAGE_NACER.md`**
+dans le ZIP, également [lisible ici](sam_ml/docs/DEMARRAGE_NACER.md). Il explique :
+
+- le backend prêt à lancer sur 8080, le ML sur 8081 et Ollama sur 11434 ;
+- la configuration `.env.example` et le choix de ton modèle déjà installé dans Ollama ;
+- le client `frontend/api.ts` à copier dans ton frontend et le proxy Vite ;
+- la page `frontend/demo.html` pour essayer la chaîne avant d'adapter ton interface ;
+- les requêtes JSON, le contrat OpenAPI, les libellés/unités/catégories des champs ;
+- les profils confirmés, erreurs, délais, historique et contrôle des services.
 
 | Ce qu'il faut prendre | Lien direct dans SAM |
 |---|---|
@@ -40,4 +50,7 @@ les modèles retenus. Le test final reste fermé et les poids sont inchangés.
 
 Kit vérifié le 16 décembre 2026 depuis une extraction isolée : chargement A/C,
 prédictions identiques aux originaux, script Python et disponibilité HTTP des deux
-modèles contrôlés. L'archive contient 21 fichiers et pèse environ 116 Kio.
+modèles contrôlés. Le kit est complété par le backend et le client Ollama :
+50 tests réussis avec les vrais A/C et un Ollama simulé. Le vrai LLM et ton frontend
+complet restent à tester sur ton PC ; la commande `verifier_services.py --chat`
+est fournie pour cela. L'archive contient 40 fichiers, environ 142 Kio.

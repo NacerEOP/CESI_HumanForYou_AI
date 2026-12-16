@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10497,
-      "sha256": "daec0f11c758b083601cbf2135afe04970cc73b05778d7127a3e59fd312dcb16"
+      "bytes": 11142,
+      "sha256": "4f184bfb58af694df9ba42cb4e631ffb61da087180614dd364189a439c2b0793"
     },
     {
       "path": "artifacts/.gitkeep",
@@ -65,24 +65,39 @@
       "sha256": "0baedea064fb534fa08b15807d2f5e7371a0a7d62769bd699da72e8e6bbebd94"
     },
     {
+      "path": "docs/DEMARRAGE_NACER.md",
+      "bytes": 7054,
+      "sha256": "c3a0b31446dcda409e1ffc2fbfb5f80ff0078ef166b9a3eefc501491fd928a5d"
+    },
+    {
+      "path": "docs/FRONTEND_REACT_NACER.md",
+      "bytes": 4742,
+      "sha256": "ff5edd226e1b5910349857b7f9bdb0bcb39502c07c766c7fd1dc03682061d63c"
+    },
+    {
       "path": "docs/INTEGRATION_CHATBOT.md",
-      "bytes": 4458,
-      "sha256": "79c42466d1423772a17f1d0764922945fc6e8f1ff569ee6057cd5968760ba95a"
+      "bytes": 4861,
+      "sha256": "3861e5cf4075b928f7444ae14af143d586109efe7313a1c10dcc813b0ea97bf5"
     },
     {
       "path": "docs/README_KIT_MODELES.md",
-      "bytes": 4014,
-      "sha256": "33dcf7dc4787e102122bc61712e1dad7dec5ddfe6c244c22a5d6cb07cafa1393"
+      "bytes": 4863,
+      "sha256": "72fb36b98db232adf395b9a0eac492a4831f7d2dc1fae8530635b6251a77c557"
     },
     {
       "path": "docs/VERIFICATIONS.md",
-      "bytes": 3709,
-      "sha256": "6fe1b76709811a94d2b1b585bdcb0219531ad0d291e4bb5a65e90916219e40a9"
+      "bytes": 4082,
+      "sha256": "4d6f502cd9dc6457d3aae312e0876e6505dd3ff9d0c7c004419d93fae1ef4176"
+    },
+    {
+      "path": "docs/VERIFICATIONS_OLLAMA.md",
+      "bytes": 1870,
+      "sha256": "84db562e1ae76074cd0eb2cfb29f1bdb4c29a784b4a90d4772c2dcf2c85506b0"
     },
     {
       "path": "docs/tests_integration.xml",
-      "bytes": 4396,
-      "sha256": "9a02664811cbbcb1c289adab9fb52e442d9083a83f00e7afeda5bdc0e8d53670"
+      "bytes": 5950,
+      "sha256": "938816bc839b3b059158f8e9ee07ee214e980421534d1fbc4e44792e260c9ffc"
     },
     {
       "path": "docs/tests_research.xml",
@@ -90,9 +105,34 @@
       "sha256": "2a702b27cd46463fac627d0c68b7bb4c28a028a664d98fda6bc17a8a900e607f"
     },
     {
+      "path": "examples/chat_general.json",
+      "bytes": 95,
+      "sha256": "56e42eec170f51eae5451948251a87dc3b65aa90ddc7cd807990b98bb6f85b80"
+    },
+    {
+      "path": "examples/chat_simulation_A.json",
+      "bytes": 877,
+      "sha256": "a595c5007988f450d9426c7ae00b400336bfd806551743c5b271a30540a35cf6"
+    },
+    {
+      "path": "examples/chat_simulation_C.json",
+      "bytes": 909,
+      "sha256": "178ef6df25f80660368794f77eaf3e06c7d09ed6cde0e4f2b92268b1ab5b6c17"
+    },
+    {
       "path": "examples/client.py",
       "bytes": 757,
       "sha256": "b3a79421c9471f62577f3636441f70616ff888b9a4bb5918c9e6282f27a5cde2"
+    },
+    {
+      "path": "examples/profile_A.json",
+      "bytes": 723,
+      "sha256": "157a2531ef8af60d0c3766a99e4eb6212f8f8f2adae205e79ce475272e3fa442"
+    },
+    {
+      "path": "examples/profile_C.json",
+      "bytes": 753,
+      "sha256": "f0062b6f00aae044b90f044258000d4c3d88caec1d088c07589cc7fe2ecfdfcd"
     },
     {
       "path": "examples/request_A.json",
@@ -103,6 +143,61 @@
       "path": "examples/request_C.json",
       "bytes": 732,
       "sha256": "e5bfb723173deb772d8ad52a52fef54c724436fd29f9be78394a68f9adb442fe"
+    },
+    {
+      "path": "frontend/api.ts",
+      "bytes": 3106,
+      "sha256": "464798c758f2e49444d3628ce4b90d4eb32972766cbff3afe0e10694c93de917"
+    },
+    {
+      "path": "frontend/demo.html",
+      "bytes": 5858,
+      "sha256": "5c2c7a3ddb7861a5d9e94244f589f29dfb5913a2d882a7cf9ef7aef56bbd9c02"
+    },
+    {
+      "path": "integration/.env.example",
+      "bytes": 275,
+      "sha256": "86c0748649ab9870b23754a331c0b97f1cae949028c4636aa021cd0bdcf134d3"
+    },
+    {
+      "path": "integration/__init__.py",
+      "bytes": 58,
+      "sha256": "e5499043229b933bee54bd22160d9d63188297ba38c06709f719019de58405df"
+    },
+    {
+      "path": "integration/backend.py",
+      "bytes": 8707,
+      "sha256": "0fdf5d37d135e76001e77ee82caa3111654c1b93688e86649755712e37b5daf9"
+    },
+    {
+      "path": "integration/config.py",
+      "bytes": 3120,
+      "sha256": "e8e85d33a19ce0102d5eebf0db579e9b46f8bdcbbd888af2c71e5b79ae0379db"
+    },
+    {
+      "path": "integration/demarrer.ps1",
+      "bytes": 759,
+      "sha256": "4a066175b5302ec325cb8c2130b2eceacc68ca649cf7fada2e853afa445e8a46"
+    },
+    {
+      "path": "integration/feature_schema.json",
+      "bytes": 4946,
+      "sha256": "98d0af124622c2a35bfe55c642352b0ef1faeb79b2a3ef30963a1c040b190659"
+    },
+    {
+      "path": "integration/openapi.json",
+      "bytes": 24038,
+      "sha256": "0df93f3603a05c0953c13633d84fccf457136db66c81cff1975e10eeef14f97f"
+    },
+    {
+      "path": "integration/services.py",
+      "bytes": 4692,
+      "sha256": "8945161bb79a57c35f53fd3e5d5dfdfecc2802c49a8650919b2bc8fe09e908b2"
+    },
+    {
+      "path": "integration/verifier_services.py",
+      "bytes": 1376,
+      "sha256": "dbd1d59fea3603dbdcf91a9918ea7a838a492e7f50745c47b77112f14d84e606"
     },
     {
       "path": "models.json",
@@ -1005,14 +1100,24 @@
       "sha256": "781cb93ac64b7caad6c719eb2006cb62b9ed5c52438252e15e7f51f239679ff7"
     },
     {
+      "path": "tests/test_ollama_integration.py",
+      "bytes": 8302,
+      "sha256": "ecda9d2dc2bf1658a60aa9f9e88059b471f3567297115995adc03e3e9359ab49"
+    },
+    {
       "path": "tests/test_runtime.py",
       "bytes": 8868,
       "sha256": "600de5094d38599c88b5a58d6e5f7d1b605f7877eacb5ef265a33afaaf3b07c6"
     },
     {
+      "path": "tools/build_integration_examples.py",
+      "bytes": 7469,
+      "sha256": "10d8b19e3d3465517f89291adeffaf1883ed1a9626f7f1bcdb772094f873fd3c"
+    },
+    {
       "path": "tools/build_model_kit.py",
-      "bytes": 2278,
-      "sha256": "36624283f6d72d918a731091acf86caa8fbb88e91fbaeb12640fab76c678f85b"
+      "bytes": 2966,
+      "sha256": "a4ac43930f6021232720abb2ae85e12a43a5ac7243decf373f256f7fdbd16482"
     },
     {
       "path": "tools/export_research.py",
