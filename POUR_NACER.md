@@ -5,7 +5,16 @@ n'apparaissent pas lorsque tu regardes `master` ou ta branche `Nacer`.
 
 ## Téléchargement conseillé
 
-➡️ **[Télécharger MODELES_SAM.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/raw/refs/heads/SAM/MODELES_SAM.zip)**
+➡️ **[Ouvrir MODELES_SAM.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_SAM.zip)** puis cliquer **Download raw**.
+
+Ouvre le lien en étant connecté à ton compte ayant accès au dépôt. L'accès anonyme
+renvoie actuellement 404. Depuis ton clone, tu peux aussi récupérer seulement le
+ZIP sans changer ta branche :
+
+```powershell
+git fetch origin
+git restore --source=origin/SAM --worktree -- MODELES_SAM.zip
+```
 
 Extrais le ZIP et ouvre son `README.md`. Il contient seulement les deux pipelines
 entraînés, leurs manifestes, les dépendances et le code indispensable pour les

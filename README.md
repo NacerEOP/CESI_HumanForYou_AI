@@ -1,6 +1,6 @@
 # CESI HumanForYou AI
 
-**Nacer : les modèles seuls sont dans [MODELES_SAM.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/raw/refs/heads/SAM/MODELES_SAM.zip), sur la branche `SAM`.**
+**Nacer : les modèles seuls sont dans [MODELES_SAM.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_SAM.zip), sur la branche `SAM` (bouton Download raw).**
 Voir [POUR_NACER.md](POUR_NACER.md) pour les deux modèles à prendre et leur chargement.
 
 La contribution ML de Sam se trouve dans **[sam_ml/](sam_ml/README.md)**, sur la branche **SAM**.
