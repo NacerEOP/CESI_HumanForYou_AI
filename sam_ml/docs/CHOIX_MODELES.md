@@ -5,7 +5,7 @@ recherche élargie corrigée (1 346 fits), aucun gain fiable n'est établi. Pour
 dernière, l'AP de la procédure est 0,46435 contre 0,46882 pour C sur les plis
 historiques, et 0,46902 contre 0,46689 sur une autre partition du développement.
 Les intervalles du gain incluent zéro. A/C restent donc les objets à intégrer ;
-leurs poids et seuils sont inchangés. Le kit minimal est `MODELES_POUR_NACER.zip` à la
+leurs poids et seuils sont inchangés. Le kit minimal est `POUR_NACER_COMPLET.zip` à la
 racine du dépôt, accessible depuis `POUR_NACER.md`.
 
 Cette livraison du 14 décembre 2026 prépare une intégration logicielle. Elle ne

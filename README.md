@@ -1,6 +1,6 @@
 # CESI HumanForYou AI
 
-**Nacer : le kit modèles + backend Ollama est dans [MODELES_POUR_NACER.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_POUR_NACER.zip), sur `SAM` (bouton Download raw).**
+**Nacer : le kit modèles + backend Ollama est dans [POUR_NACER_COMPLET.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/POUR_NACER_COMPLET.zip), sur `SAM` (bouton Download raw).**
 Commencer par [POUR_NACER.md](POUR_NACER.md) et le [guide de démarrage](sam_ml/docs/DEMARRAGE_NACER.md).
 L'[architecture pour Nacer](sam_ml/docs/ARCHITECTURE_NACER.md) décrit les composants et leur raccordement.
 

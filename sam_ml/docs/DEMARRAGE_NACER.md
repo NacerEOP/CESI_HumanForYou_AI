@@ -25,7 +25,7 @@ depuis `prediction`, jamais en analysant le texte du LLM.
 
 ## 1. Installer le kit
 
-Extraire `MODELES_POUR_NACER.zip`, puis ouvrir PowerShell dans le dossier extrait :
+Extraire `POUR_NACER_COMPLET.zip`, puis ouvrir PowerShell dans le dossier extrait :
 
 ```powershell
 py -3.12 --version

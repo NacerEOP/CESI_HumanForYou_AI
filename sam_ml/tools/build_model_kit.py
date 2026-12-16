@@ -36,10 +36,10 @@ def main():
     manifest = {'files':[dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
                          for name,data in sorted(entries.items())]}
     entries['KIT_MANIFEST_SHA256.json'] = (json.dumps(manifest, indent=2)+'\n').encode('utf-8')
-    target = ROOT.parent/'MODELES_POUR_NACER.zip'
+    target = ROOT.parent/'POUR_NACER_COMPLET.zip'
     with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
         for name,data in sorted(entries.items()):
-            info = ZipInfo('MODELES_POUR_NACER/'+name, date_time=(2026,12,16,0,0,0))
+            info = ZipInfo('POUR_NACER_COMPLET/'+name, date_time=(2026,12,16,0,0,0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)

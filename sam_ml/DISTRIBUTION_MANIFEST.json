@@ -7,7 +7,7 @@
     {
       "path": "README.md",
       "bytes": 11142,
-      "sha256": "4f184bfb58af694df9ba42cb4e631ffb61da087180614dd364189a439c2b0793"
+      "sha256": "86a766eb68fefa8255c3ef28726f3858145a15ce6aeaa0f9de7d57b5ef6bfade"
     },
     {
       "path": "artifacts/.gitkeep",
@@ -62,17 +62,17 @@
     {
       "path": "docs/ARCHITECTURE_NACER.md",
       "bytes": 9424,
-      "sha256": "9b1102bcffbcb7ed47df21209485fe39879bf2f2f45a8fa6039bc2487f6f3292"
+      "sha256": "fe29c8710cbcbf869fc283a6bedd44e05ceca154c548cef2da50529a053ca3d4"
     },
     {
       "path": "docs/CHOIX_MODELES.md",
       "bytes": 3527,
-      "sha256": "0baedea064fb534fa08b15807d2f5e7371a0a7d62769bd699da72e8e6bbebd94"
+      "sha256": "d262cc6c65f5a726ee8e029ff1c6e01432d15908ca53eae2b801dd9cba1dac84"
     },
     {
       "path": "docs/DEMARRAGE_NACER.md",
       "bytes": 7143,
-      "sha256": "3c2fa5b6e4e528b1dbc5e9ece4567cfe14980011a1e7bc347c52e22b96cd385b"
+      "sha256": "091132b5dd89f70abc24317f84737bff4817cc433ccf31b2621d10f81bf1085f"
     },
     {
       "path": "docs/FRONTEND_REACT_NACER.md",
@@ -1122,7 +1122,7 @@
     {
       "path": "tools/build_model_kit.py",
       "bytes": 3000,
-      "sha256": "18837b5d35448d1cf87dd605a511f3a797dcb0314fe3d52d7d510d376347da25"
+      "sha256": "08f4cce4487e4bba1fbad75bbdf050309b1dd9558d8e3ee5180f05af1b099417"
     },
     {
       "path": "tools/export_research.py",

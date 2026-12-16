@@ -1,7 +1,7 @@
 # Contribution SAM — interface des modèles HumanForYou
 
 **Nacer utilise Ollama : [guide de démarrage complet](docs/DEMARRAGE_NACER.md).**
-`MODELES_POUR_NACER.zip` à la racine contient les modèles, le backend Ollama,
+`POUR_NACER_COMPLET.zip` à la racine contient les modèles, le backend Ollama,
 le client TypeScript, la page de démonstration et la configuration d'intégration.
 
 Oui, le frontend du chatbot, son backend, un LLM local et nos modèles peuvent

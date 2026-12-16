@@ -4,7 +4,7 @@
 modèles, le service ML, un backend local et le client TypeScript. Tu conserves ton
 interface `HumanForYouAssistant/` et tu raccordes son bouton d'envoi au client.
 
-Télécharger [MODELES_POUR_NACER.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_POUR_NACER.zip)
+Télécharger [POUR_NACER_COMPLET.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/POUR_NACER_COMPLET.zip)
 sur la branche **SAM**, connecté à ton compte GitHub, puis cliquer **Download raw**.
 Le même document est inclus dans `docs/ARCHITECTURE_NACER.md` dans le ZIP.
 

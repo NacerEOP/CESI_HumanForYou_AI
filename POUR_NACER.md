@@ -9,7 +9,7 @@ n'apparaissent pas lorsque tu regardes `master` ou ta branche `Nacer`.
 
 ## Téléchargement conseillé
 
-➡️ **[Ouvrir MODELES_POUR_NACER.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/MODELES_POUR_NACER.zip)** puis cliquer **Download raw**.
+➡️ **[Ouvrir POUR_NACER_COMPLET.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/POUR_NACER_COMPLET.zip)** puis cliquer **Download raw**.
 
 Ouvre le lien en étant connecté à ton compte ayant accès au dépôt. L'accès anonyme
 renvoie actuellement 404. Depuis ton clone, tu peux aussi récupérer seulement le
@@ -17,7 +17,7 @@ ZIP sans changer ta branche :
 
 ```powershell
 git fetch origin
-git restore --source=origin/SAM --worktree -- MODELES_POUR_NACER.zip
+git restore --source=origin/SAM --worktree -- POUR_NACER_COMPLET.zip
 ```
 
 Extrais le ZIP et ouvre son `README.md`. Il contient les deux pipelines entraînés,
