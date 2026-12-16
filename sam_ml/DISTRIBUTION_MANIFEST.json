@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "SAM_ML_complete_delivery",
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "excludes": "This manifest itself, caches, venvs, employee datasets and reserved final test.",
   "files": [
     {
@@ -61,13 +61,18 @@
     },
     {
       "path": "docs/CHOIX_MODELES.md",
-      "bytes": 2965,
-      "sha256": "64c8e8e14829a8aee685569cbec15f4ab4496c2eece3b1cc8691f1dd007d3ca8"
+      "bytes": 3520,
+      "sha256": "0535efe88b8167074918eca2753671b0204f5a71b40625e6bbc0b4b986e67f5c"
     },
     {
       "path": "docs/INTEGRATION_CHATBOT.md",
       "bytes": 4458,
       "sha256": "79c42466d1423772a17f1d0764922945fc6e8f1ff569ee6057cd5968760ba95a"
+    },
+    {
+      "path": "docs/README_KIT_MODELES.md",
+      "bytes": 3768,
+      "sha256": "6280ee7f83db03ae4288b12abd8eced06d95820932382a40deab7e1c7cf87141"
     },
     {
       "path": "docs/VERIFICATIONS.md",
@@ -1005,6 +1010,11 @@
       "sha256": "600de5094d38599c88b5a58d6e5f7d1b605f7877eacb5ef265a33afaaf3b07c6"
     },
     {
+      "path": "tools/build_model_kit.py",
+      "bytes": 2108,
+      "sha256": "7f9f91de91cd9f1a3f25885f7c0b5029afbe03c36b150d2a55d96103b7066574"
+    },
+    {
       "path": "tools/export_research.py",
       "bytes": 6198,
       "sha256": "38d260fe85fad8dea6590edc38468117c2f6059dbb3c8a0389955bb15837908c"
@@ -1018,6 +1028,11 @@
       "path": "tools/verify_distribution.py",
       "bytes": 1291,
       "sha256": "7dbcd0c825e19dfad082935442bbbf36530403d2b96719b545f71e444ac05d23"
+    },
+    {
+      "path": "utiliser_modele.py",
+      "bytes": 919,
+      "sha256": "8ee4634faec0c52b72f724210f04554424f37fefdd265b493ce9393f76ad93ee"
     }
   ]
 }
