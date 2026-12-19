@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "code_frozen": true,
+    "sam_preprocessor_frozen": true,
+    "reused_code_frozen": true,
+    "dataset_unchanged": true,
+    "original_files_unchanged": true,
+    "previous_studies_unchanged": true,
+    "settings_match_plan": true,
+    "development_dimensions": true,
+    "forbidden_features_absent": true,
+    "complete_predictions": true,
+    "probabilities_finite": true,
+    "fit_count": true,
+    "budget_respected": true,
+    "no_final_test_or_full_fit": true,
+    "transformed_width_identical": true,
+    "actual_common_grouped_partitions": true,
+    "same_threshold_train_validation": true,
+    "all_validation_metrics_recomputed": true,
+    "xgb_original_float32_probabilities_preserved": true,
+    "sam_source_hashes_match": true
+  },
+  "passed": 20,
+  "total": 20,
+  "all_passed": true
+}

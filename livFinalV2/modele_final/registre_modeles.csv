@@ -1,0 +1,13 @@
+modèle,fichier,retenu,seuil_alerte,AP_validation_croisée,AUC_test,AP_test,F1_test
+Régression logistique,regression_logistique.joblib,False,0.209,0.434,0.803,0.471,0.5
+Arbre de décision,arbre_de_decision.joblib,False,0.2,0.361,0.681,0.266,0.365
+K plus proches voisins,k_plus_proches_voisins.joblib,False,0.267,0.293,0.655,0.267,0.354
+SVM (noyau RBF),svm_noyau_rbf.joblib,False,0.157,0.406,0.746,0.44,0.413
+Forêt aléatoire,foret_aleatoire.joblib,False,0.223,0.449,0.772,0.44,0.408
+Extra Trees,extra_trees.joblib,False,0.227,0.426,0.753,0.384,0.452
+Gradient boosting,gradient_boosting.joblib,False,0.283,0.48,0.763,0.468,0.423
+XGBoost,xgboost.joblib,False,0.337,0.483,0.762,0.449,0.436
+Régression logistique optimisée,regression_logistique_optimisee.joblib,False,0.182,0.443,0.799,0.478,0.5
+Forêt aléatoire optimisée,foret_aleatoire_optimisee.joblib,True,0.242,0.47,0.762,0.403,0.408
+Gradient boosting optimisé,gradient_boosting_optimise.joblib,False,0.238,0.482,0.765,0.449,0.44
+XGBoost optimisé,xgboost_optimise.joblib,False,0.29,0.487,0.76,0.447,0.475

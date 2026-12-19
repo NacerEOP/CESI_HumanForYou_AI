@@ -1,0 +1,30 @@
+{
+  "recommended_for_main_proposal": "GB_SAM_C",
+  "numerical_ap_winner": "XGB_optimise",
+  "xgb_replacement_criteria_met": false,
+  "guards": {
+    "ap_gain_at_least_002": true,
+    "conditional_ap_lower_positive": false,
+    "four_folds_nonnegative": false,
+    "second_partition_same_direction": true,
+    "brier_guard": true,
+    "f1_guard": true,
+    "recall_guard": false,
+    "fpr_guard": true,
+    "fairness_guard": false
+  },
+  "delta_ap_xgb_minus_gb": 0.024708408674260773,
+  "ap_interval": [
+    -0.0019074768766495058,
+    0.048651134854527385
+  ],
+  "sensitivity_delta_ap": 0.031024282606445575,
+  "reliable_independent_superiority_established": false,
+  "models_replaced": false,
+  "reason": "Retain current SAM GB proposal; XGB replacement not justified by frozen guards",
+  "recommendation_scope": "Default model; numerical AP winner can be documented as an experimental alternative without replacing default",
+  "source_analysis_github_published": false,
+  "github_results_published": true,
+  "publication_branch": "SAM",
+  "publication_scope": "Aggregated comparison only; no weights, individual predictions, test data or runtime change"
+}

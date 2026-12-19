@@ -1,0 +1,34 @@
+test_configuration_provenance (test_compare.CompareTests.test_configuration_provenance) ... ok
+test_extracted_sam_definitions_identical (test_compare.CompareTests.test_extracted_sam_definitions_identical) ... ok
+test_float32_probabilities_csv_roundtrip (test_compare.CompareTests.test_float32_probabilities_csv_roundtrip) ... ok
+test_grouped_repetitions (test_compare.CompareTests.test_grouped_repetitions) ... ok
+test_invalid_ordinal_and_sensitive_input_refused (test_compare.CompareTests.test_invalid_ordinal_and_sensitive_input_refused) ... ok
+test_schema_and_travel_mapping (test_compare.CompareTests.test_schema_and_travel_mapping) ... ok
+test_two_families_have_identical_preprocessing (test_compare.CompareTests.test_two_families_have_identical_preprocessing) ... ok
+test_unknown_categories_and_train_only_imputation (test_compare.CompareTests.test_unknown_categories_and_train_only_imputation) ... ok
+test_forbidden_predictors (test_study.StudyTests.test_forbidden_predictors) ... ok
+test_grid_budget (test_study.StudyTests.test_grid_budget) ... ok
+test_grouped_outer_and_inner_folds (test_study.StudyTests.test_grouped_outer_and_inner_folds) ... ok
+test_groups_do_not_depend_on_target (test_study.StudyTests.test_groups_do_not_depend_on_target) ... ok
+test_loader_skips_test_before_decoding (test_study.StudyTests.test_loader_skips_test_before_decoding) ... ok
+test_metric_hand_calculation (test_study.StudyTests.test_metric_hand_calculation) ... ok
+test_nonfinite_probabilities_refused (test_study.StudyTests.test_nonfinite_probabilities_refused) ... ok
+test_positive_class_column (test_study.StudyTests.test_positive_class_column) ... ok
+test_preprocessing_matches_original_notebook (test_study.StudyTests.test_preprocessing_matches_original_notebook) ... ok
+test_preprocessing_training_only_unknown_category (test_study.StudyTests.test_preprocessing_training_only_unknown_category) ... ok
+test_selection_band_and_secondary_rules (test_study.StudyTests.test_selection_band_and_secondary_rules) ... ok
+test_sigmoid_uses_grouped_splits (test_study.StudyTests.test_sigmoid_uses_grouped_splits) ... ok
+test_split_reproducibility (test_study.StudyTests.test_split_reproducibility) ... ok
+test_target_conflicts_detected_after_grouping (test_study.StudyTests.test_target_conflicts_detected_after_grouping) ... ok
+test_threshold_is_not_rounded (test_study.StudyTests.test_threshold_is_not_rounded) ... ok
+test_threshold_tie_chooses_largest (test_study.StudyTests.test_threshold_tie_chooses_largest) ... ok
+test_unknown_partition_fails (test_study.StudyTests.test_unknown_partition_fails) ... ok
+test_calibration_counts_cover_sample (test_analysis.AnalysisTests.test_calibration_counts_cover_sample) ... ok
+test_draw_keeps_whole_families (test_analysis.AnalysisTests.test_draw_keeps_whole_families) ... ok
+test_identical_pair_has_zero_difference (test_analysis.AnalysisTests.test_identical_pair_has_zero_difference) ... ok
+test_summary_mean_and_population_std (test_analysis.AnalysisTests.test_summary_mean_and_population_std) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.329s
+
+OK

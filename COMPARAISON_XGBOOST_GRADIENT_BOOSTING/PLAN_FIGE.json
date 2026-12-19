@@ -1,0 +1,105 @@
+{
+  "utc": "2026-12-19T19:57:13.638599+00:00",
+  "code_sha256": "4c112f049d47c391be95f703abc47dc3d8f2a0c8a7f00bfb08ab4bd678ed5fe7",
+  "reused_sha256": "521eec45a48762a0f4d31db927470e045cd8e95b770b19e5cff4804b9e8dfca0",
+  "sam_preprocessor_sha256": "2e8a4c695b1c0452a0e20c082bc214732f88bbc8760de5a8cdc9f508bf57e06d",
+  "dataset_sha256": "66715f05cf9b0d523224d52a107b61f5a54ffb9f03d07f03fa7a8cf7df33877c",
+  "provenance": {
+    "commit": "6c2214bc63e1bc2684cada4baa8e588b8b3c62d2",
+    "repository": "https://github.com/NacerEOP/CESI_HumanForYou_AI",
+    "files": {
+      "sam_ml/models.json": {
+        "sha256": "3b4529fb2d0f5fb85f8d39f2b9e13d8779fd917130a0681432e03ef4da0fb2d3",
+        "local_file": "sources_sam\\models.json"
+      },
+      "sam_ml/research/src/development_protocol.py": {
+        "sha256": "56e75b86cec837ace8b50780ed5a334a788d6763e4792b82997bc65dd1615a72",
+        "local_file": "sources_sam\\development_protocol.py.txt"
+      },
+      "sam_ml/artifacts/candidate_manifest.json": {
+        "sha256": "b9724ceb943994f342eb8e90e0a3321fa7703aa82377013790ed56379e588207",
+        "local_file": "sources_sam\\candidate_manifest.json"
+      }
+    }
+  },
+  "configurations": {
+    "GB_SAM_C": {
+      "family": "gb",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_samples_leaf": 12,
+        "subsample": 0.8,
+        "random_state": 42
+      }
+    },
+    "XGB_optimise": {
+      "family": "xgb",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.02,
+        "max_depth": 2,
+        "min_child_weight": 1,
+        "subsample": 0.7,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5,
+        "scale_pos_weight": 1,
+        "eval_metric": "logloss",
+        "tree_method": "hist",
+        "n_jobs": 1,
+        "random_state": 42
+      }
+    }
+  },
+  "feature_schema": [
+    "business_travel",
+    "department",
+    "distance_from_home",
+    "education",
+    "education_field",
+    "job_level",
+    "job_role",
+    "monthly_income",
+    "num_companies_worked",
+    "percent_salary_hike",
+    "stock_option_level",
+    "total_working_years",
+    "training_times_last_year",
+    "years_at_company",
+    "years_since_last_promotion",
+    "years_with_current_manager",
+    "job_involvement",
+    "performance_rating",
+    "environment_satisfaction",
+    "job_satisfaction",
+    "work_life_balance",
+    "AverageDailyHours"
+  ],
+  "rows": 1176,
+  "positive": 190,
+  "preprocessor": "Exact extracted SAM definitions: tree, mode, no missing indicators, no scaling; both families use identical columns and preprocessing",
+  "outer_folds": 5,
+  "outer_seeds": [
+    42,
+    2026
+  ],
+  "inner_threshold_folds": 3,
+  "inner_seed": 42,
+  "model_seed": 42,
+  "main_comparison": "Partition seed42; fixed models, F1 thresholds learned on 3 inner OOF folds; no hyperparameter search",
+  "sensitivity": "Partition seed2026, same rules, report separately; not an independent cohort",
+  "policies": [
+    "inner_OOF_F1",
+    "inner_OOF_F2",
+    "0.5"
+  ],
+  "primary": "Mean external fold AP; secondary F1, recall, precision, FPR, accuracy, ROC-AUC, Brier, Log Loss",
+  "bootstrap": "2000 paired family draws within seed42 external folds, conditional on fixed predictions",
+  "recommendation_rule": "Recommend XGB over existing SAM GB only if AP gain >=.02, lower bound >0, >=4/5 nonnegative folds, gain nonnegative on second partition, Brier increase <=.005, F1 loss <=.01, recall loss <=.02, FPR increase <=.01, fairness gap upper <=.10. Otherwise retain SAM GB without claiming proven superiority.",
+  "max_fits": 80,
+  "max_seconds": 1200,
+  "final_test_evaluated": false,
+  "full_development_fit": false,
+  "scope": "Exploratory configuration comparison on colleague development representatives; not the stored artifacts or a new independent validation. SAM runtime sklearn1.9.1 vs common experiment sklearn1.10.0 documented."
+}
