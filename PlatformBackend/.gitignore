@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/*.db
+knowledge/shared/*
+knowledge/sales/*
+knowledge/hr/*
+!knowledge/shared/.gitkeep
+!knowledge/sales/.gitkeep
+!knowledge/hr/.gitkeep
+!knowledge/shared/company-profile.md
+!knowledge/sales/product-catalog.md
+!knowledge/sales/sales-guide.md
+!knowledge/hr/employee-handbook.md

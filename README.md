@@ -2,7 +2,7 @@
 
 HumanForYou is a project about employee turnover. It brings together HR survey data and badge records to help understand why employees leave and build an assistant that makes these findings easier to use.
 
-The project also includes an interface called **HumanForYou Assistant**. The assistant is meant to help HR teams explore employee data, review factors related to attrition and prepare a clearer view of situations that may need attention. It supports HR decisions; it does not replace the judgment of the people using it.
+The project also includes an interface called **HumanForYou Assistant**. It supports role-scoped company chat and lets HR explore fictional attrition scenarios or anonymized cohort patterns. The trained model is restricted to collective analysis and must not be used to score real employees or make employment decisions.
 
 ## What is in this repository
 
@@ -15,16 +15,21 @@ The cleaned datasets are available in the `output` folders inside the English an
 
 ## HumanForYou Assistant
 
-The assistant is the human-facing part of the project. After the data analysis and attrition model are developed, it will present the results in a format that is easier to understand.
+The React interface connects to the local FastAPI service in `PlatformBackend`.
+Employees can sign in to a role-scoped local AI chat, search approved company
+documents with source citations, and reopen their own saved conversations. HR
+and admin accounts can invoke the trained model from chat for fictional
+scenarios or aggregate-only anonymized cohort analysis.
 
-Its role will be to:
+The attrition model is limited to collective analysis in the project model
+card. Chat cohort analysis returns no individual row scores. Fictional scenario
+results are not findings about real employees and must not be used to rank,
+hire, promote, discipline, or terminate anyone.
 
-- show relevant employee and workplace trends;
-- highlight factors associated with a higher risk of leaving;
-- explain information in a simple and readable way;
-- help HR teams prepare follow-up conversations and preventive actions.
-
-The assistant should not use the project to make automatic decisions about an employee. A result can highlight a question worth investigating, but it is not a diagnosis or a final answer.
+See [`PlatformBackend/README.md`](PlatformBackend/README.md) for backend,
+PostgreSQL, Ollama, account, and knowledge-document setup. See
+[`HumanForYouAssistant/README.md`](HumanForYouAssistant/README.md) for frontend
+startup and API connection details.
 
 ## Data work
 
@@ -40,15 +45,15 @@ The data covers 4,410 employees and uses `Attrition` as the target. Missing valu
 
 ## Run the web interface
 
-The interface is currently a starter React application.
-
 ```bash
 cd HumanForYouAssistant
 npm install
 npm run dev
 ```
 
-Open the local address printed by Vite in your browser.
+Start the API from `PlatformBackend` as well; Vite proxies local `/api`
+requests to `http://127.0.0.1:8000`. Open the local address printed by Vite in
+your browser.
 
 To create a production build:
 

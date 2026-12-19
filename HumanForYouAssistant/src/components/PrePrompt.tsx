@@ -1,17 +1,22 @@
 import logo from "@/assets/Logo.webp"
 
-export default function Preprompt() {
+export default function Preprompt({ name }: { name: string }) {
   return (
-    <>
-      <div className="flex h-1/2 w-full flex-col items-center justify-center gap-20 pt-20">
-        <img
-          src={logo}
-          className="mx-20 w-8/10 sm:w-8/10 md:w-7/10 lg:w-1/2"
-        ></img>
-        <span className="mx-4 text-center font-['LogoFont'] text-3xl text-[#8CC274] sm:text-3xl md:text-4xl lg:text-6xl">
-          Hello, there Nacer how may we help you?
-        </span>
+    <div className="flex w-full flex-col items-center justify-center px-4 py-10">
+      <img
+        src={logo}
+        alt="HumanForYou"
+        className="mb-10 w-[80%] md:mb-20 md:w-[70%] lg:w-1/2"
+      />
+      <div className="flex flex-col items-center gap-3">
+        <h1 className="text-center font-['LogoFont'] text-3xl text-[#8CC274] sm:text-3xl md:text-4xl lg:text-6xl">
+          Hello, {name}. How can we help?
+        </h1>
+        <p className="max-w-xl text-center text-sm text-muted-foreground sm:text-base">
+          Ask about approved company information, or start a conversation with
+          your local assistant.
+        </p>
       </div>
-    </>
+    </div>
   )
 }
