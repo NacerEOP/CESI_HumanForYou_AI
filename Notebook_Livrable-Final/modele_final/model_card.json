@@ -1,0 +1,47 @@
+{
+  "modele_retenu": "Forêt aléatoire optimisée",
+  "finalite": "analyse COLLECTIVE des facteurs d'attrition ; aucune décision individuelle",
+  "variables": [
+    "BusinessTravel",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EducationField",
+    "JobLevel",
+    "JobRole",
+    "MonthlyIncome",
+    "NumCompaniesWorked",
+    "PercentSalaryHike",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "YearsAtCompany",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager",
+    "JobInvolvement",
+    "PerformanceRating",
+    "EnvironmentSatisfaction",
+    "JobSatisfaction",
+    "WorkLifeBalance",
+    "AvgWorkHours"
+  ],
+  "variables_exclues": [
+    "Gender",
+    "Age",
+    "MaritalStatus",
+    "EmployeeID"
+  ],
+  "seuil_alerte": 0.242,
+  "donnees": "1470 profils (une année observée, données générées)",
+  "performance_test": {
+    "average_precision": 0.403,
+    "roc_auc": 0.762,
+    "recall": 0.447,
+    "precision": 0.375,
+    "f1": 0.408,
+    "accuracy": 0.793,
+    "brier": 0.118
+  },
+  "limites": "performance modérée, petit échantillon, corrélation n'est pas causalité, audit d'équité à répéter",
+  "date": "2026-12-19T13:45:27"
+}
