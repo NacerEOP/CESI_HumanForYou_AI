@@ -1,5 +1,7 @@
 # HumanForYou
 
+<img src="HumanForYou.png" alt="HumanForYou" width="100%">
+
 HumanForYou is a local-first company assistant and HR analytics proof of concept. It combines a data-science study of employee attrition with a web chat interface backed by a local Python API, a local language model, and a saved machine-learning model.
 
 The company, policies, products, prices, and contacts in the assistant's bundled knowledge base are fictional demonstration content. This project is not a production HR decision system.
@@ -14,16 +16,16 @@ The company, policies, products, prices, and contacts in the assistant's bundled
 
 ## Repository map
 
-| Path | Contents |
-| --- | --- |
-| [`CompanyDATA/`](CompanyDATA/) | Source HR tables and the zipped 2015 entry/exit badge records used by the notebook. |
-| [`Notebook_Livrable-Final/HumanForYou_Final.ipynb`](Notebook_Livrable-Final/HumanForYou_Final.ipynb) | Main data-science notebook. |
-| [`Notebook_Livrable-Final/donnees_preparees/`](Notebook_Livrable-Final/donnees_preparees/) | Prepared modeling dataset and variable dictionary. |
-| [`Notebook_Livrable-Final/modele_final/`](Notebook_Livrable-Final/modele_final/) | Trained model, model card, and model registry from the notebook. |
-| [`PlatformBackend/`](PlatformBackend/) | FastAPI application, its own Python dependency list, saved model copy, demo knowledge base, and optional PostgreSQL Compose configuration. |
-| [`HumanForYouAssistant/`](HumanForYouAssistant/) | React, TypeScript, and Vite frontend. |
-| [`Documentation/`](Documentation/) | Written project deliverables and presentation. |
-| [`requirements.txt`](requirements.txt) | Python environment for the notebook/data-science work. The platform backend has its own [`requirements.txt`](PlatformBackend/requirements.txt). |
+| Path                                                                                                 | Contents                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`CompanyDATA/`](CompanyDATA/)                                                                       | Source HR tables and the zipped 2015 entry/exit badge records used by the notebook.                                                             |
+| [`Notebook_Livrable-Final/HumanForYou_Final.ipynb`](Notebook_Livrable-Final/HumanForYou_Final.ipynb) | Main data-science notebook.                                                                                                                     |
+| [`Notebook_Livrable-Final/donnees_preparees/`](Notebook_Livrable-Final/donnees_preparees/)           | Prepared modeling dataset and variable dictionary.                                                                                              |
+| [`Notebook_Livrable-Final/modele_final/`](Notebook_Livrable-Final/modele_final/)                     | Trained model, model card, and model registry from the notebook.                                                                                |
+| [`PlatformBackend/`](PlatformBackend/)                                                               | FastAPI application, its own Python dependency list, saved model copy, demo knowledge base, and optional PostgreSQL Compose configuration.      |
+| [`HumanForYouAssistant/`](HumanForYouAssistant/)                                                     | React, TypeScript, and Vite frontend.                                                                                                           |
+| [`Documentation/`](Documentation/)                                                                   | Written project deliverables and presentation.                                                                                                  |
+| [`requirements.txt`](requirements.txt)                                                               | Python environment for the notebook/data-science work. The platform backend has its own [`requirements.txt`](PlatformBackend/requirements.txt). |
 
 For backend-specific setup and API details, see [`PlatformBackend/README.md`](PlatformBackend/README.md). For frontend details, see [`HumanForYouAssistant/README.md`](HumanForYouAssistant/README.md).
 
@@ -37,13 +39,13 @@ The source `general_data.csv` contains 4,410 rows, but the notebook identifies t
 
 The selected model is an optimized random forest, saved as a self-contained `.joblib` bundle and copied into the backend. Its documented test-set metrics are:
 
-| Metric | Test result |
-| --- | ---: |
-| ROC-AUC | 0.762 |
-| Average precision | 0.403 |
-| Recall | 0.447 |
-| Precision | 0.375 |
-| Alert threshold | 0.242 |
+| Metric            | Test result |
+| ----------------- | ----------: |
+| ROC-AUC           |       0.762 |
+| Average precision |       0.403 |
+| Recall            |       0.447 |
+| Precision         |       0.375 |
+| Alert threshold   |       0.242 |
 
 These are moderate results from a small, generated, one-year dataset; they are not evidence that the model can reliably predict an individual's future. The model card limits its purpose to **collective analysis**. Gender, age, marital status, and employee ID are excluded from model inputs, but that does not eliminate bias or proxy effects. Do not score real employees or use results for hiring, promotion, discipline, termination, or other employment decisions. Review the model card and notebook before interpreting any result.
 
@@ -113,9 +115,9 @@ Open the local address printed by Vite (normally [http://localhost:5173](http://
 
 When `SEED_DEMO_USERS=true` (the local demo default), the backend creates:
 
-| Role | Email | Password |
-| --- | --- | --- |
-| HR | `hr@humanforyou.local` | `HrDemo123!` |
+| Role  | Email                     | Password        |
+| ----- | ------------------------- | --------------- |
+| HR    | `hr@humanforyou.local`    | `HrDemo123!`    |
 | Sales | `sales@humanforyou.local` | `SalesDemo123!` |
 | Admin | `admin@humanforyou.local` | `AdminDemo123!` |
 
