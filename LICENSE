@@ -1,0 +1,119 @@
+HumanForYou Responsible-Use Non-Commercial License
+Version 1.0 — December 19, 2026
+
+IMPORTANT
+
+This is a custom, source-available license. It is not an OSI-approved Open
+Source license. Commercial use is not permitted. If you need rights not granted
+below, obtain separate written permission from the relevant rights holder(s).
+
+1. DEFINITIONS
+
+"Licensor" means the copyright holder, or a person authorized by the copyright
+holder, for the particular Covered Material being licensed. A repository
+maintainer cannot grant rights they do not hold.
+
+"Covered Material" means original software source code, notebook code and
+text, trained model files, documentation, and fictional demonstration
+knowledge-base material in this project, but only to the extent the relevant
+Licensor owns or is authorized to license it under these terms.
+
+"Excluded Material" includes:
+
+  a. source or prepared datasets, including material in CompanyDATA/ and
+     Notebook_Livrable-Final/donnees_preparees/;
+  b. third-party software, libraries, fonts, images, models, and other assets;
+  c. trademarks, logos, names, and branding, except to the limited extent
+     needed to identify the project; and
+  d. material identified in a file-specific notice as subject to different
+     terms.
+
+Excluded Material is not licensed by this document. It remains subject to its
+own terms and permissions. Its presence in the repository does not establish
+that it may be redistributed or used.
+
+"Non-Commercial Purpose" means personal study, teaching, academic or
+non-profit research, accessibility work, or a private demonstration, where the
+use is not intended for or connected with commercial advantage, business
+operations, or monetary compensation. Use by or for a business in its business
+operations is commercial even if no fee is charged for the software.
+
+2. LICENSE GRANT
+
+Subject to full compliance with this license, each Licensor grants you a
+worldwide, non-exclusive, royalty-free license to use, reproduce, study,
+modify, and redistribute that Licensor's Covered Material solely for a
+Non-Commercial Purpose.
+
+When redistributing Covered Material or a modified version of it, you must:
+
+  a. include a complete copy of this license;
+  b. retain applicable copyright, attribution, and disclaimer notices;
+  c. clearly identify your modifications; and
+  d. ensure recipients are bound by these same restrictions.
+
+This license does not grant permission to sell, sublicense, or provide
+Covered Material as part of a commercial product, service, or operation.
+
+3. RESPONSIBLE-USE CONDITIONS
+
+You must not use, enable, or materially assist another person to use Covered
+Material or its outputs to:
+
+  a. score, rank, profile, monitor, or make or recommend a decision about an
+     identifiable or identifiable-by-reasonable-means person in an employment
+     context, including hiring, recruitment, promotion, pay, scheduling,
+     performance management, discipline, termination, or access to benefits;
+  b. make individual employment decisions from attrition estimates, risk
+     categories, or other model outputs;
+  c. identify or re-identify a person, infer sensitive information about a
+     person, or process personal or confidential employee data without valid
+     authority and appropriate safeguards; or
+  d. present a model result as a fact, causal explanation, guaranteed outcome,
+     or statement of company policy.
+
+The attrition model may be used only for non-commercial, non-operational
+research, education, or demonstration using fictional/synthetic profiles or
+appropriately de-identified data, and only to report group-level findings.
+Do not expose or retain row-level scores. Group reports must use cohorts large
+enough to reduce re-identification risk; the project's minimum of 10 records
+is a technical floor, not a guarantee of anonymity or legal compliance.
+
+You are responsible for checking data provenance, obtaining any required
+permissions, minimizing data, protecting it from disclosure, and reviewing
+outputs for bias, uncertainty, and misuse. Excluding selected sensitive
+features does not guarantee fairness or prevent proxy discrimination.
+
+4. NO WARRANTY; LIMITATION OF LIABILITY
+
+Covered Material is provided "AS IS" and "AS AVAILABLE", without warranties
+or conditions of any kind, express or implied, including accuracy,
+merchantability, fitness for a particular purpose, non-infringement, or
+continued availability. The Licensors do not warrant that the software or
+model is secure, fair, valid for a particular population, or fit for any
+operational use.
+
+To the maximum extent permitted by applicable law, no Licensor or contributor
+is liable for any claim, loss, or damages arising from use of or inability to
+use Covered Material. Nothing in this license excludes liability that cannot
+lawfully be excluded.
+
+5. TERMINATION
+
+The rights granted to you terminate automatically if you breach this license.
+Rights may be reinstated only if the relevant Licensor agrees in writing or
+applicable law provides otherwise. Termination does not remove obligations
+arising from a breach.
+
+6. OTHER TERMS
+
+No trademark, patent, or other right is granted except for the limited
+copyright permissions stated above. This license does not require any Licensor
+to provide support, updates, or additional materials.
+
+If a provision is held unenforceable, it will be limited only as much as
+necessary, and the remaining provisions will continue to apply. This license
+does not limit rights that applicable law grants to you independently of this
+license.
+
+For permissions beyond this license, contact the relevant copyright holder(s).
