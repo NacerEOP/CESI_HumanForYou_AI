@@ -1,5 +1,10 @@
 # CESI HumanForYou AI
 
+**Partie 14 : [démonstration des 12 modèles et métriques](livrableFinal/README.md)**
+avec TPR, FPR, F1-Score, précision et recall, et affichage HTML sans widgets.
+Cette démonstration reprend les résultats historiques du livrable du groupe ;
+elle ne remplace pas les deux modèles SAM A/C figés.
+
 **Nacer : le kit modèles + backend Ollama est dans [POUR_NACER_COMPLET.zip](https://github.com/NacerEOP/CESI_HumanForYou_AI/blob/SAM/POUR_NACER_COMPLET.zip), sur `SAM` (bouton Download raw).**
 Commencer par [POUR_NACER.md](POUR_NACER.md) et le [guide de démarrage](sam_ml/docs/DEMARRAGE_NACER.md).
 L'[architecture pour Nacer](sam_ml/docs/ARCHITECTURE_NACER.md) décrit les composants et leur raccordement.
