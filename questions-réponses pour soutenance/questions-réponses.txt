@@ -1,6 +1,6 @@
 ﻿HumanForYou — Oral Examination Questions and Model Answers
 
-80 questions covering the project from the business problem to the code, evaluation, interface and limitations.
+140 questions covering the project from the business problem to the code, evaluation, interface and limitations.
 
 Use the answers as speaking notes, not as a script to memorise word for word. Try answering each question aloud before reading its model answer. The answers distinguish the historical SAM project from the colleague's final notebook: they do not describe all experiments as one identical protocol.
 
@@ -357,6 +357,271 @@ Model answer: They concern human agency and oversight, technical robustness and 
 80. What are the main strengths, limitations and next steps of HumanForYou? — Project / Critical
 
 Model answer: Its strengths include multiple data sources, group-aware historical work, documented model comparisons and an interface that exposes the limits of the metrics. Its limitations include artificial repetition, uncertain badge provenance, historical data exposure and differences between the two protocols. Next, reconcile the methods and decision rules, preserve historical objects and seek an appropriately independent cohort or prospective pilot before making real HR claims.
+
+17. Exploratory analysis and statistical assumptions
+
+81. How do you distinguish numerical, ordinal and nominal variables? — Theory / Project
+
+Model answer: Numerical variables measure quantities, such as salary or years of experience. Ordinal variables have an order, such as satisfaction scores, but their distances are not necessarily equal. Nominal variables, such as departments, have no inherent order. This distinction determines suitable summaries, visualisations and encodings.
+
+82. When would you use Pearson correlation rather than Spearman correlation? — Theory
+
+Model answer: Pearson correlation summarises linear association between numerical values and is sensitive to extreme observations. Spearman correlation uses ranks and captures monotonic association without requiring equal numerical spacing. Neither coefficient proves causality, and a low value does not rule out a nonlinear predictive relationship.
+
+83. What do MCAR, MAR and MNAR mean for missing values? — Theory / Critical
+
+Model answer: MCAR means missingness is independent of observed and unobserved values. Under MAR, missingness may depend on observed information but not on the missing value after conditioning on that information. MNAR means dependence on unobserved information remains. The observed data alone generally cannot establish which mechanism generated our missing values.
+
+84. Why should you examine feature distributions before choosing a transformation? — Theory / Code
+
+Model answer: Distributions reveal skew, extreme values, impossible codes, constants and limited variability. For example, a log transformation may help a linear model represent a skewed positive quantity, but it should not be applied automatically or selected from test performance. We must also preserve units and explain how the transformed feature is interpreted.
+
+85. What is multicollinearity, and how could it affect this project? — Theory / Project
+
+Model answer: Multicollinearity occurs when predictors contain strongly overlapping information, such as experience, tenure and time with the current manager. It can make individual coefficients unstable and complicate attribution. Predictive performance may remain useful, but interpreting one coefficient as an isolated effect becomes more difficult. Penalisation can help stability without establishing causality.
+
+18. Preprocessing choices in detail
+
+86. What happens when OneHotEncoder encounters an unknown category? — Code
+
+Model answer: With handle_unknown='ignore', an unseen category is represented by zeros across that feature's indicator block. This avoids an exception but does not make the category familiar or meaningful to the model. The application should make its policy explicit, for example by rejecting unsupported values or flagging the prediction as outside the known categories.
+
+87. How do StandardScaler, RobustScaler and MinMaxScaler differ? — Theory / Code
+
+Model answer: StandardScaler uses the training mean and standard deviation. RobustScaler typically centres on the median and scales using an interquartile range. MinMaxScaler uses the training minimum and maximum; later values can fall outside the requested interval. None of these methods automatically fixes invalid data or removes outliers.
+
+88. Why are missing-value indicators sometimes useful? — Theory / Critical
+
+Model answer: An indicator allows a model to distinguish an observed value from an imputed value. Missingness may contain predictive information, but it may also reflect collection practices or sensitive circumstances. Indicators must be constructed within a controlled pipeline, assessed on development data and justified rather than treated as evidence of a known missingness mechanism.
+
+89. Why should we not automatically encode every ordinal variable as equally spaced numbers? — Theory
+
+Model answer: Coding satisfaction as 1, 2, 3 and 4 assumes a numerical progression that may be too restrictive, especially for a linear model. One-Hot Encoding allows separate category contributions but increases dimensionality and ignores ordering. The representation should reflect the measurement scale and be compared within the permitted development protocol.
+
+90. Why should you check whether the three copies have different observed values before consolidating them? — Project / Critical
+
+Model answer: Consolidating values assumes that the copies describe the same underlying quantity and that their observations are compatible. Conflicting known values cannot be resolved by automatically keeping the first row or averaging everything. Different badge records may represent a distinct measurement process. The consolidation rule must be justified and versioned without rewriting historical evaluations.
+
+19. Algorithms that need more detailed explanations
+
+91. How does an RBF-kernel SVM work, and what do C and gamma control? — Theory
+
+Model answer: An RBF kernel measures similarity in a nonlinear feature space, allowing a nonlinear decision boundary. C controls the trade-off between margin regularisation and penalties for training errors. Gamma controls how local the influence of an observation is. Scaling matters, and the combination of C and gamma must be selected within training folds.
+
+92. How does KNN classify an observation, and what does k change? — Theory
+
+Model answer: KNN uses the labels of nearby training observations under a chosen distance. A small k can produce a flexible, noisy boundary, while a larger k smooths the decision and may miss local patterns. Scaling, distance choice and class imbalance matter. Retaining the training observations also has memory and confidentiality implications.
+
+93. What is the curse of dimensionality, and why can it affect KNN after One-Hot Encoding? — Theory
+
+Model answer: As dimensionality increases, data become sparse and distances can become less informative. One-Hot Encoding can add many dimensions, some representing rare categories. This can weaken nearest-neighbour relationships. It does not prove KNN cannot work, but it helps explain why distance-based methods need careful representation and validation.
+
+94. How do Extra Trees differ from Random Forest? — Theory
+
+Model answer: Both average multiple randomised decision trees. Extra Trees typically introduce additional randomness by drawing candidate split thresholds, whereas Random Forest searches for the best split among its candidate features. Bootstrap behaviour also depends on the configuration. The extra randomness changes the bias–variance trade-off; it does not guarantee better performance.
+
+95. Why did you not make a neural network the main model? — Project / Critical
+
+Model answer: We have a modest number of independent profile families, tabular predictors and strong requirements for traceability and explanation. Simpler baselines and tree ensembles are reasonable first choices. A neural network would add tuning and validation requirements without a demonstrated benefit here. This does not establish that neural networks are universally unsuitable for tabular HR data.
+
+20. Logistic regression, losses and optimisation
+
+96. Which loss does logistic regression minimise? — Theory
+
+Model answer: Logistic regression usually minimises binary log-loss, possibly with a regularisation penalty and sample weights. Log-loss penalises confident incorrect predictions strongly. Minimising it is different from directly maximising accuracy, F1 or Average Precision, which explains why the training objective and selection metric need to be distinguished.
+
+97. What is the difference between L1 and L2 regularisation? — Theory
+
+Model answer: L1 penalises the sum of absolute coefficient values and can drive some coefficients to zero. L2 penalises the sum of squared coefficients and usually shrinks them more smoothly. Their effects depend on feature scale, correlated variables and solver support. Zero or nonzero coefficients are not a causal selection result.
+
+98. What does C mean in scikit-learn's LogisticRegression? — Code
+
+Model answer: C is the inverse of regularisation strength: smaller C generally means stronger regularisation, and larger C means weaker regularisation. It is a hyperparameter chosen through development validation. We should not confuse it with the project's feature set C, which is a separate naming convention.
+
+99. Why do solver choice and convergence warnings matter? — Code
+
+Model answer: Solvers differ in their supported penalties and numerical optimisation methods. A convergence warning means the algorithm has not met its stopping criterion; it should be investigated rather than hidden. We may need to check scaling, the iteration limit, tolerance, solver compatibility or separation, while keeping the evaluation protocol unchanged.
+
+100. What are model parameters and hyperparameters? — Theory
+
+Model answer: Parameters are estimated during fitting, such as logistic coefficients or tree split rules. Hyperparameters govern the learning procedure, such as C, maximum tree depth or the number of trees. Hyperparameters are selected using permitted development data; their selection itself can overfit if we repeatedly reuse the same evaluation results.
+
+21. Tree ensembles and their hyperparameters
+
+101. What do Gini impurity and entropy measure in a classification tree? — Theory
+
+Model answer: Both describe how mixed the class labels are within a node. Gini impurity is 1 minus the sum of squared class proportions; entropy is the negative sum of p times log(p). A split is evaluated through its weighted impurity reduction. Low training impurity alone does not imply good generalisation.
+
+102. How do max_depth, min_samples_leaf and min_samples_split differ? — Code
+
+Model answer: max_depth limits the length of a tree's decision paths. min_samples_leaf sets a lower bound on the observations in a leaf, while min_samples_split sets a minimum node size before splitting is considered. These controls interact. If several are changed together, the observed improvement cannot be attributed to just one without a controlled comparison.
+
+103. Does increasing n_estimators have the same effect in Random Forest and Gradient Boosting? — Theory
+
+Model answer: No. More Random Forest trees primarily improve the averaging of randomised trees, often with diminishing returns and greater computation. More boosting iterations continue modifying the fitted function and can increase complexity and overfitting. In boosting, the effect must be considered together with learning rate and other regularisation settings.
+
+104. How do learning_rate and n_estimators interact in boosting? — Theory
+
+Model answer: A smaller learning rate reduces the contribution of each added tree and often requires more trees to learn a useful function. Different combinations can have different generalisation and computational costs. Simply increasing the number of trees or decreasing learning rate does not guarantee an improvement.
+
+105. What do row and feature subsampling contribute to an ensemble? — Theory / Code
+
+Model answer: Sampling rows or candidate features introduces randomness and can reduce dependence or overfitting, depending on the algorithm. It also changes computation and the information available to individual trees. A fixed seed supports reproducibility, but versions, input order and parallel numerical behaviour can still affect exact results.
+
+22. Imbalance and resampling in detail
+
+106. How are balanced class weights calculated, and where should they be calculated? — Code
+
+Model answer: A common binary balanced weight is n divided by twice the number of training observations in that class. It gives each class equal total training weight. The counts must come from the training portion of the current fit, not from validation or test labels. In SAM, Gradient Boosting receives training-only sample weights when that option is used.
+
+107. How do random oversampling, random undersampling and SMOTE differ? — Theory
+
+Model answer: Random oversampling repeats minority observations, undersampling removes some majority observations, and SMOTE creates synthetic minority examples by interpolation. Oversampling can reinforce repeated information, undersampling can discard useful information and SMOTE can produce implausible combinations. Each method belongs inside the training part of a properly validated procedure.
+
+108. Why is ordinary SMOTE problematic after One-Hot Encoding? — Theory / Project
+
+Model answer: Interpolation between category indicators can produce fractional values, such as 0.4 and 0.6, rather than a valid single category. Numerical interpolation can also invent invalid ordinal scores. The colleague tested this representation, so its limitations should be acknowledged. SAM's historical optimisation did not use SMOTE; it compared weighting without generating additional employees.
+
+109. What does SMOTENC change, and would it automatically solve our data issues? — Theory / Critical
+
+Model answer: SMOTENC explicitly handles a mixture of numerical and categorical features instead of treating every column as continuous. It is a potential alternative for appropriate mixed data, but it does not establish realism, fairness or independent observations. It still requires a justified representation, training-only application and a separately authorised experiment.
+
+110. Why must family boundaries remain intact when testing imbalance treatments? — Critical
+
+Model answer: No resampling strategy should let copies or descendants of one profile family cross a training–validation boundary. The original observations must be split by group before any training-only resampling. We must also check whether each inner training fold contains enough minority examples for the chosen method; an invalid fold cannot be repaired by using validation observations.
+
+23. Threshold selection and decision policies
+
+111. Is 0.5 always an incorrect threshold for an imbalanced problem? — Theory / Critical
+
+Model answer: No. Its suitability depends on probability quality, class prevalence, decision costs and the objective. It may be a useful baseline, but it is not automatically optimal for F1 or the intended application. We select any alternative within development data and report how recall and false alerts change.
+
+112. How does precision_recall_curve support choosing an F1 threshold? — Code
+
+Model answer: It returns precision and recall values associated with score thresholds. The precision and recall arrays contain an extra endpoint, so threshold-based F1 calculations must align the arrays correctly. The selection code should handle zero denominators, use the declared comparison rule and avoid rounding scores before selecting the threshold.
+
+113. How does SAM resolve ties when several thresholds achieve the same F1? — Project / Code
+
+Model answer: SAM selects the largest threshold among F1 values tied within its declared numerical tolerance of 1e-12. This gives fewer alerts among equivalent F1 choices. The colleague's argmax approach selects the first maximum, so the tie policy can differ. Such details should be recorded before evaluation rather than chosen after inspecting the test.
+
+114. Why is the maximum F1 on the OOF predictions used to choose a threshold optimistic? — Theory / Critical
+
+Model answer: Those predictions are out of fold for model fitting, but their labels are still used to search for the best threshold. Reporting the same maximum as an independent estimate ignores this selection. The entire threshold-selection policy should be evaluated on an outer fold excluded from that choice.
+
+115. How could decision costs affect the threshold? — Theory / Critical
+
+Model answer: If scores are calibrated probabilities, and only false positives and false negatives have constant costs, the minimum-expected-cost threshold is C_FP divided by C_FP plus C_FN. This result depends on those assumptions and does not automatically apply to uncalibrated scores. Our project does not have validated operational HR costs or authorisation for individual decisions, so we should not invent an optimal business threshold.
+
+24. Numerical exercises and metric subtleties
+
+116. Using TP=21, FP=35, FN=26 and TN=212, calculate the historical Random Forest metrics. — Exercise
+
+Model answer: Recall and TPR are 21/47, approximately 44.7%. Precision is 21/56, or 37.5%. FPR is 35/247, approximately 14.2%. F1 is 42/103, approximately 0.408, and accuracy is 233/294, approximately 79.3%. These calculations use already published aggregate counts, not a new evaluation of test observations.
+
+117. What do specificity and negative predictive value add to the confusion matrix? — Theory
+
+Model answer: Specificity is TN/(TN+FP), the proportion of non-departures correctly left unflagged. Negative predictive value is TN/(TN+FN), the proportion of non-alerts corresponding to actual non-departures. They have different denominators and answer different questions. As with precision, predictive values depend on the population's prevalence and the decision policy.
+
+118. Why might you report F2, MCC or balanced accuracy in addition to F1? — Theory
+
+Model answer: F2 places more emphasis on recall than F1. MCC summarises association between binary predictions and outcomes using all four confusion counts. Balanced accuracy averages sensitivity and specificity, giving each class equal importance. They offer complementary views, but none defines the ethical acceptability or operational value of a model.
+
+119. Why can mean fold AP differ from AP calculated on pooled OOF predictions? — Theory / Critical
+
+Model answer: AP is nonlinear, so averaging separate fold values is not equivalent to calculating it after combining the predictions. Score scales and class composition can also differ between folds. We must label the aggregation method and avoid presenting these values as interchangeable, particularly when some fitted models use different weighting or calibration policies.
+
+120. What happens to ROC-AUC and AP after a strictly increasing transformation of the scores? — Theory
+
+Model answer: A strictly increasing transformation preserves ranking, so ROC-AUC and AP are unchanged when the ordering and tie structure remain unchanged. Probability losses and decisions at a fixed numerical threshold can still change. A non-strict transformation can create ties, and a transformation learned separately in different folds need not preserve the ranking of pooled predictions.
+
+25. Diagnostic curves and analysis of errors
+
+121. What does a learning curve show? — Theory
+
+Model answer: It plots performance against the quantity of training data, typically showing training and validation scores. A persistent gap can suggest high variance, while low converging scores can indicate limited model capacity or limited information. In our project, training sizes must be defined using complete families, and the curve must not be used to tune on the reserved test.
+
+122. How does a validation curve differ from a learning curve? — Theory
+
+Model answer: A validation curve varies a hyperparameter, such as tree depth, while keeping the training-size protocol fixed. A learning curve varies the amount of training data. Both can diagnose generalisation, but selecting settings from their validation results is still development and must be accounted for in the evaluation procedure.
+
+123. What should an aggregated false-positive and false-negative analysis contain? — Project / Code
+
+Model answer: It should describe where errors concentrate across justified professional groups, missingness patterns or presence ranges, with denominators and uncertainty. We should use permitted development OOF results, account for families and protect small cells. This analysis can motivate hypotheses but should not create lists of employees to target or silently trigger test-driven feature selection.
+
+124. Is the standard deviation across feature permutations a confidence interval? — Theory / Critical
+
+Model answer: No. It mainly describes variability across repeated shuffles on the same evaluation sample. It is not automatically uncertainty about a broader population or model refitting. An importance exceeding twice this standard deviation does not establish a statistically reliable causal effect.
+
+125. Why do calibration plots need bin counts and uncertainty? — Theory
+
+Model answer: An observed departure rate in a small bin can vary substantially. Quantile bins help distribute observations but do not guarantee enough positive outcomes or stable estimates. We should show support, recognise the grouped structure and interpret the plot together with probability losses rather than claiming that an attractive curve proves calibration.
+
+26. Explaining predictions without overstating them
+
+126. What baseline and output scale should be stated when presenting SHAP? — Theory / Code
+
+Model answer: We should identify the explainer, background or reference distribution, positive class and output scale. Depending on the model and explanation setup, contributions may refer to a raw margin, log-odds or probability. Mean absolute SHAP values describe contribution magnitude, not its direction or a causal change in departure probability.
+
+127. How can correlated predictors affect permutation importance? — Theory
+
+Model answer: A correlated predictor may substitute for the shuffled feature, making that feature appear less important. Conversely, shuffling can create unrealistic combinations and distort the measured loss. Importance therefore depends on the fitted model, evaluation data and permutation design. A low value does not establish that a variable has no real-world relevance.
+
+128. How does an ICE plot differ from a PDP, and when might ALE help? — Theory
+
+Model answer: A PDP averages model responses, while ICE plots show responses for individual reference observations and can reveal heterogeneous patterns. ALE summarises local model changes within observed feature intervals and can reduce some extrapolation problems with correlated features. None of these methods automatically establishes causality or guarantees that every generated combination is plausible.
+
+129. Why should SHAP or permutation results from the test not automatically lead to a new feature search? — Critical
+
+Model answer: Those explanations reveal information about the evaluation sample. Using them to redesign predictors and then reporting performance on the same sample would reuse it for development. We should document the analysis as post-evaluation exploration and use an explicitly revised protocol with appropriate independent evidence for further claims.
+
+130. Why is changing a feature in a simulated profile not a valid personal recommendation? — Critical
+
+Model answer: A model-input edit does not prove that the change is feasible, ethical or causally effective. For example, career duration cannot be changed instantly, and lower recorded presence is not equivalent to a healthier workload. Simulated score differences should be presented as model behaviour, not instructions for managing an individual employee.
+
+27. Reading and defending the software
+
+131. What is the difference between fit, transform and fit_transform? — Code
+
+Model answer: fit learns parameters from its inputs, transform applies already learned parameters, and fit_transform performs both on the fitting data. For validation and test inputs, we normally call transform through the fitted pipeline rather than fit_transform. Calling fit again can change the representation and leak evaluation information.
+
+132. Why use clone when fitting models in different folds? — Code
+
+Model answer: clone creates a new unfitted estimator with the same configuration. It prevents learned state from one fold being reused in another. We must clone the complete pipeline, not only the final classifier, and ensure that any external weighting or threshold logic also uses only the appropriate training portion.
+
+133. Why should code inspect model.classes_ rather than assume predict_proba's second column is always the intended class? — Code
+
+Model answer: Probability columns follow the estimator's class order. With the confirmed labels 0 and 1, class 1 normally occupies the second column, but a robust contract should verify the classes and locate the intended positive label. This avoids returning the probability of the wrong event after a label or model change.
+
+134. How should the backend handle invalid inputs or an unavailable model? — Code / Project
+
+Model answer: It should return a controlled validation or availability error, such as the contract's 422 or 503 response, and handle timeouts explicitly. It must not invent a probability or ask the LLM to provide a replacement prediction. The client should explain that no result is available without exposing internal paths, secrets or personal data.
+
+135. What is the difference between a local prototype and a production service? — Code / Critical
+
+Model answer: A loopback prototype is designed for use on one machine and does not establish production readiness. Wider deployment requires appropriate authentication, access controls, transport protection, request limits, monitoring and operational ownership. CORS is a browser-origin mechanism, not authentication. Technical deployment also does not authorise real individual HR use.
+
+28. Reproducibility, teamwork and final defence
+
+136. What should a fresh-kernel reproducibility check verify? — Code
+
+Model answer: It should confirm the intended environment, dependency versions, working directory, required files and execution order without relying on hidden notebook state. In demonstration mode, it should verify approved weights or fictional snapshots and block unintended training or data access. The full research pipeline is a different execution scope and must not be claimed reproduced by a successful interface run.
+
+137. What is data drift, and how would you monitor a future model? — Theory / Project
+
+Model answer: Input distributions can change, and the relationship between inputs and outcomes can also change. Monitoring should cover schema, missingness, category coverage and, when reliable outcomes become available, predictive performance, calibration and disparities. A monitoring alert should trigger a controlled review rather than automatic retraining or silent threshold changes.
+
+138. What is your backup plan if the live demonstration fails during the presentation? — Project
+
+Model answer: We can open the standalone HTML file, which includes the historical metrics and precomputed predictions for the three fictional scenarios. We should explain that it is a saved demonstration rather than pretending a live service is running. Keeping an offline copy and testing the presentation machine reduces dependence on extensions or network access.
+
+139. How would you explain your individual contribution without claiming your colleagues' work? — Project
+
+Model answer: I would identify the files, commits, experiments or interface changes I actually contributed to and explain how they connect to the group's work. I would distinguish implementation, review and integration from authorship of a model or earlier analysis. The decision register should record real roles and dates rather than invent meetings or validations after the fact.
+
+140. How can you show that your presentation covers the official assignment? — Project / Critical
+
+Model answer: Build a traceability table linking each official requirement to a notebook section, code component, result and stated limitation. Check the original assignment and workshops rather than assuming our question bank proves compliance. The full official materials were not all available during the review, so exhaustive certification remains open. We can still demonstrate broad coverage of the project components actually examined.
+
 
 Quick-reference sheet
 

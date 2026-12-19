@@ -2,11 +2,16 @@
 
 ## Questions-réponses pour s’entraîner
 
-**80 questions en anglais, avec une réponse type sous chaque question.**
+**140 questions en anglais, avec une réponse type sous chaque question.**
+
+La série comprend les 80 questions initiales et **60 approfondissements** sur les
+algorithmes, les métriques, SMOTE, les seuils, le code et la défense du protocole.
 
 ### ➜ [OUVRIR LES QUESTIONS-RÉPONSES POUR LA SOUTENANCE](<questions-réponses pour soutenance/README.md>)
 
 ### ➜ [OUVRIR LE FICHIER TEXTE questions-réponses.txt](<questions-réponses pour soutenance/questions-réponses.txt>)
+
+[Consulter la couverture par domaine et les priorités de révision](<questions-réponses pour soutenance/COUVERTURE.md>)
 
 Le support couvre le projet de A à Z : objectif métier, données, nettoyage,
 fusion, familles de profils, badgeages, preprocessing, algorithmes, métriques,
