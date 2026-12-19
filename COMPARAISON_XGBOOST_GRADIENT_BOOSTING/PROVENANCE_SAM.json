@@ -1,0 +1,18 @@
+{
+  "commit": "6c2214bc63e1bc2684cada4baa8e588b8b3c62d2",
+  "repository": "https://github.com/NacerEOP/CESI_HumanForYou_AI",
+  "files": {
+    "sam_ml/models.json": {
+      "sha256": "3b4529fb2d0f5fb85f8d39f2b9e13d8779fd917130a0681432e03ef4da0fb2d3",
+      "local_file": "sources_sam\\models.json"
+    },
+    "sam_ml/research/src/development_protocol.py": {
+      "sha256": "56e75b86cec837ace8b50780ed5a334a788d6763e4792b82997bc65dd1615a72",
+      "local_file": "sources_sam\\development_protocol.py.txt"
+    },
+    "sam_ml/artifacts/candidate_manifest.json": {
+      "sha256": "b9724ceb943994f342eb8e90e0a3321fa7703aa82377013790ed56379e588207",
+      "local_file": "sources_sam\\candidate_manifest.json"
+    }
+  }
+}

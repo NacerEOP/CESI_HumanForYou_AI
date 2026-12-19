@@ -1,5 +1,9 @@
 # CESI HumanForYou AI
 
+**Nouveau : [comparaison XGBoost optimisé / Gradient Boosting SAM — résultats, graphiques et notebook](COMPARAISON_XGBOOST_GRADIENT_BOOSTING/README.md).**
+Mêmes profils et protocole ; XGBoost obtient les meilleures moyennes d'AP/F1,
+avec des limites de stabilité documentées. Les modèles existants restent inchangés.
+
 **Partie 14 : [démonstration des 12 modèles et métriques](livrableFinal/README.md)**
 avec TPR, FPR, F1-Score, précision et recall, et affichage HTML sans widgets.
 Cette démonstration reprend les résultats historiques du livrable du groupe ;
