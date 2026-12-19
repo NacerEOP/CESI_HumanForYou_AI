@@ -1,5 +1,5 @@
 variable,description,rôle,prétraitement,type
-Attrition,A quitté l'entreprise en 2016 (1) ou non (0),cible,—,binaire
+Attrition,A quitté l'entreprise en 2016 (1) ou non (0),cible,-,binaire
 Age,Âge en 2015,sensible (audit seulement),"médiane, puis standardisation",numérique
 Gender,Genre,sensible (audit seulement),"valeur la plus fréquente, puis encodage one-hot",catégorielle
 MaritalStatus,Statut marital,sensible (audit seulement),"valeur la plus fréquente, puis encodage one-hot",catégorielle
