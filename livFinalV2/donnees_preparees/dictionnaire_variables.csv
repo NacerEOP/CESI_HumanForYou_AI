@@ -1,0 +1,30 @@
+variable,description,rôle,prétraitement,type
+Attrition,A quitté l'entreprise en 2016 (1) ou non (0),cible,—,binaire
+Age,Âge en 2015,sensible (audit seulement),"médiane, puis standardisation",numérique
+Gender,Genre,sensible (audit seulement),"valeur la plus fréquente, puis encodage one-hot",catégorielle
+MaritalStatus,Statut marital,sensible (audit seulement),"valeur la plus fréquente, puis encodage one-hot",catégorielle
+BusinessTravel,"Fréquence des déplacements : 0 jamais, 1 rarement, 2 fréquemment",modèle,"valeur la plus fréquente, puis standardisation",ordinale
+Department,Département,modèle,"valeur la plus fréquente, puis encodage one-hot",catégorielle
+DistanceFromHome,Distance domicile-travail (km),modèle,"médiane, puis standardisation",numérique
+Education,"Niveau d'études, de 1 (avant college) à 5 (doctorat)",modèle,"valeur la plus fréquente, puis standardisation",ordinale
+EducationField,Domaine d'études,modèle,"valeur la plus fréquente, puis encodage one-hot",catégorielle
+JobLevel,Niveau hiérarchique de 1 à 5,modèle,"valeur la plus fréquente, puis standardisation",ordinale
+JobRole,Métier,modèle,"valeur la plus fréquente, puis encodage one-hot",catégorielle
+MonthlyIncome,Salaire mensuel brut (roupies),modèle,"médiane, puis standardisation",numérique
+NumCompaniesWorked,Nombre d'entreprises précédentes,modèle,"médiane, puis standardisation",numérique
+PercentSalaryHike,Augmentation de salaire en 2015 (%),modèle,"médiane, puis standardisation",numérique
+StockOptionLevel,Niveau d'investissement en actions de l'entreprise,modèle,"valeur la plus fréquente, puis standardisation",ordinale
+TotalWorkingYears,Années d'expérience professionnelle,modèle,"médiane, puis standardisation",numérique
+TrainingTimesLastYear,Jours de formation en 2015,modèle,"médiane, puis standardisation",numérique
+YearsAtCompany,Ancienneté dans l'entreprise (années),modèle,"médiane, puis standardisation",numérique
+YearsSinceLastPromotion,Années depuis la dernière promotion,modèle,"médiane, puis standardisation",numérique
+YearsWithCurrManager,Années sous la responsabilité du manager actuel,modèle,"médiane, puis standardisation",numérique
+JobInvolvement,"Implication, évaluée par le manager (1 à 4)",modèle,"valeur la plus fréquente, puis standardisation",ordinale
+PerformanceRating,"Performance annuelle, évaluée par le manager (1 à 4)",modèle,"valeur la plus fréquente, puis standardisation",ordinale
+EnvironmentSatisfaction,Satisfaction envers l'environnement de travail (1 à 4),modèle,"valeur la plus fréquente, puis standardisation",ordinale
+JobSatisfaction,Satisfaction envers le travail (1 à 4),modèle,"valeur la plus fréquente, puis standardisation",ordinale
+WorkLifeBalance,Équilibre vie professionnelle / privée (1 à 4),modèle,"valeur la plus fréquente, puis standardisation",ordinale
+AvgWorkHours,"Présence quotidienne moyenne (heures, badgeuse)",modèle (jeu C),"médiane, puis standardisation",numérique
+StdWorkHours,Variabilité des horaires de présence,"testé (jeu D), non retenu","médiane, puis standardisation",numérique
+AbsenceDays,Nombre de jours sans badgeage,"testé (jeu D), non retenu","médiane, puis standardisation",numérique
+OvertimeRate,Part des jours avec plus de 8 h de présence,"testé (jeu D), non retenu","médiane, puis standardisation",numérique

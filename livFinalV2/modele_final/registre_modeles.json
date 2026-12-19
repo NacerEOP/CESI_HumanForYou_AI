@@ -1,0 +1,122 @@
+[
+  {
+    "modèle":"Régression logistique",
+    "fichier":"regression_logistique.joblib",
+    "retenu":false,
+    "seuil_alerte":0.209,
+    "AP_validation_croisée":0.434,
+    "AUC_test":0.803,
+    "AP_test":0.471,
+    "F1_test":0.5
+  },
+  {
+    "modèle":"Arbre de décision",
+    "fichier":"arbre_de_decision.joblib",
+    "retenu":false,
+    "seuil_alerte":0.2,
+    "AP_validation_croisée":0.361,
+    "AUC_test":0.681,
+    "AP_test":0.266,
+    "F1_test":0.365
+  },
+  {
+    "modèle":"K plus proches voisins",
+    "fichier":"k_plus_proches_voisins.joblib",
+    "retenu":false,
+    "seuil_alerte":0.267,
+    "AP_validation_croisée":0.293,
+    "AUC_test":0.655,
+    "AP_test":0.267,
+    "F1_test":0.354
+  },
+  {
+    "modèle":"SVM (noyau RBF)",
+    "fichier":"svm_noyau_rbf.joblib",
+    "retenu":false,
+    "seuil_alerte":0.157,
+    "AP_validation_croisée":0.406,
+    "AUC_test":0.746,
+    "AP_test":0.44,
+    "F1_test":0.413
+  },
+  {
+    "modèle":"Forêt aléatoire",
+    "fichier":"foret_aleatoire.joblib",
+    "retenu":false,
+    "seuil_alerte":0.223,
+    "AP_validation_croisée":0.449,
+    "AUC_test":0.772,
+    "AP_test":0.44,
+    "F1_test":0.408
+  },
+  {
+    "modèle":"Extra Trees",
+    "fichier":"extra_trees.joblib",
+    "retenu":false,
+    "seuil_alerte":0.227,
+    "AP_validation_croisée":0.426,
+    "AUC_test":0.753,
+    "AP_test":0.384,
+    "F1_test":0.452
+  },
+  {
+    "modèle":"Gradient boosting",
+    "fichier":"gradient_boosting.joblib",
+    "retenu":false,
+    "seuil_alerte":0.283,
+    "AP_validation_croisée":0.48,
+    "AUC_test":0.763,
+    "AP_test":0.468,
+    "F1_test":0.423
+  },
+  {
+    "modèle":"XGBoost",
+    "fichier":"xgboost.joblib",
+    "retenu":false,
+    "seuil_alerte":0.337,
+    "AP_validation_croisée":0.483,
+    "AUC_test":0.762,
+    "AP_test":0.449,
+    "F1_test":0.436
+  },
+  {
+    "modèle":"Régression logistique optimisée",
+    "fichier":"regression_logistique_optimisee.joblib",
+    "retenu":false,
+    "seuil_alerte":0.182,
+    "AP_validation_croisée":0.443,
+    "AUC_test":0.799,
+    "AP_test":0.478,
+    "F1_test":0.5
+  },
+  {
+    "modèle":"Forêt aléatoire optimisée",
+    "fichier":"foret_aleatoire_optimisee.joblib",
+    "retenu":true,
+    "seuil_alerte":0.242,
+    "AP_validation_croisée":0.47,
+    "AUC_test":0.762,
+    "AP_test":0.403,
+    "F1_test":0.408
+  },
+  {
+    "modèle":"Gradient boosting optimisé",
+    "fichier":"gradient_boosting_optimise.joblib",
+    "retenu":false,
+    "seuil_alerte":0.238,
+    "AP_validation_croisée":0.482,
+    "AUC_test":0.765,
+    "AP_test":0.449,
+    "F1_test":0.44
+  },
+  {
+    "modèle":"XGBoost optimisé",
+    "fichier":"xgboost_optimise.joblib",
+    "retenu":false,
+    "seuil_alerte":0.29,
+    "AP_validation_croisée":0.487,
+    "AUC_test":0.76,
+    "AP_test":0.447,
+    "F1_test":0.475
+  }
+]
